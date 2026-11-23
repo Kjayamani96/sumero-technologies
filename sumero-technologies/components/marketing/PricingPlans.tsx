@@ -19,14 +19,10 @@ function track(event: string, detail?: Record<string, string>) {
 export function PricingPlans() {
   const [billing, setBilling] = useState<BillingPeriod>("monthly");
 
-  const essentialPrice =
-    billing === "monthly"
-      ? `${formatRm(PRICING.essential.monthly)} / clinic / month`
-      : `${formatRm(PRICING.essential.annual)} / clinic / year`;
-  const professionalPrice =
-    billing === "monthly"
-      ? `${formatRm(PRICING.professional.monthly)} / clinic / month`
-      : `${formatRm(PRICING.professional.annual)} / clinic / year`;
+  const billingUnit = billing === "monthly" ? "per clinic per month" : "per clinic per year";
+  const monthsInFirstYear = billing === "monthly" ? 12 : 1;
+  const essentialPrice = PRICING.essential[billing];
+  const professionalPrice = PRICING.professional[billing];
 
   return (
     <div>
@@ -71,7 +67,7 @@ export function PricingPlans() {
           </button>
         </div>
         <p className="text-sm text-zinc-500">
-          Prices exclude SST if and when applicable.
+          Prices exclude SST where applicable.
         </p>
       </div>
 
@@ -86,7 +82,18 @@ export function PricingPlans() {
             without unnecessary complexity.
           </p>
           <p className="mt-6 text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
-            {essentialPrice}
+            {formatRm(essentialPrice)}
+            <span className="ml-2 inline-block text-sm font-normal text-zinc-600">
+              {billingUnit}
+            </span>
+          </p>
+          <p className="mt-2 text-sm leading-6 text-zinc-600">
+            {formatRm(PRICING.onboarding.essential)} one-time onboarding
+            <br />
+            <strong className="font-semibold text-zinc-900">
+              {formatRm(essentialPrice * monthsInFirstYear + PRICING.onboarding.essential)}
+            </strong>{" "}
+            for the first year with onboarding, before SST and add-ons
           </p>
           <ul className="mt-4 space-y-1.5 text-sm text-zinc-600">
             <li>One branch</li>
@@ -134,11 +141,23 @@ export function PricingPlans() {
             inventory, workforce and financial operations.
           </p>
           <p className="mt-6 text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
-            {professionalPrice}
+            {formatRm(professionalPrice)}
+            <span className="ml-2 inline-block text-sm font-normal text-zinc-600">
+              {billingUnit}
+            </span>
+          </p>
+          <p className="mt-2 text-sm leading-6 text-zinc-600">
+            {formatRm(PRICING.onboarding.professional)} one-time onboarding
+            <br />
+            <strong className="font-semibold text-zinc-900">
+              {formatRm(professionalPrice * monthsInFirstYear + PRICING.onboarding.professional)}
+            </strong>{" "}
+            for the first year with onboarding, before SST and add-ons
           </p>
           <ul className="mt-4 space-y-1.5 text-sm text-zinc-600">
             <li>One branch</li>
-            <li>Multiple routine staff accounts under fair use</li>
+            <li>Doctor allowance agreed in your proposal</li>
+            <li>Routine staff accounts under fair use</li>
           </ul>
           <ul className="mt-6 flex-1 space-y-2.5 border-t border-zinc-100 pt-6 text-sm text-zinc-700">
             {[
@@ -164,9 +183,10 @@ export function PricingPlans() {
             <li className="flex gap-2">
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
               <span>
-                WhatsApp reminders and message status — available after clinic
-                connection, message approval where required and activation.
-                Sending uses a background queue; delivery is not guaranteed.{" "}
+                WhatsApp reminders and message status after clinic connection
+                and activation. Message approval may be required. Messages are
+                queued, and delivery depends on the provider. Messaging fees
+                may apply.{" "}
                 <span className="text-xs font-medium text-amber-700">
                   Requires setup
                 </span>
@@ -194,6 +214,9 @@ export function PricingPlans() {
           <p className="mt-6 text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
             Custom quotation
           </p>
+          <p className="mt-2 text-sm leading-6 text-zinc-600">
+            Pricing depends on branch count, migration, training and rollout scope.
+          </p>
           <ul className="mt-6 flex-1 space-y-2.5 border-t border-zinc-100 pt-6 text-sm text-zinc-700">
             {[
               "Professional capabilities for each contracted branch",
@@ -219,6 +242,39 @@ export function PricingPlans() {
           </Link>
         </article>
       </div>
+      <section className="mt-8 rounded-2xl border border-zinc-200 bg-zinc-50 p-6" aria-labelledby="pricing-details">
+        <h2 id="pricing-details" className="text-lg font-semibold text-zinc-900">
+          Confirm before you subscribe
+        </h2>
+        <dl className="mt-4 grid gap-5 text-sm leading-6 sm:grid-cols-2">
+          <div>
+            <dt className="font-semibold text-zinc-900">Account limits</dt>
+            <dd className="text-zinc-600">
+              Ask about extra Essential seats or how Professional fair use applies
+              to your clinic&apos;s staff count.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-zinc-900">WhatsApp usage</dt>
+            <dd className="text-zinc-600">
+              Confirm any message allowance and provider charges before activation.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-zinc-900">Support coverage</dt>
+            <dd className="text-zinc-600">
+              Confirm support hours, response targets and any optional service-level agreement.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-zinc-900">Subscription terms</dt>
+            <dd className="text-zinc-600">
+              Review payment, renewal, cancellation and refund terms in your
+              agreement. Ask about current trial availability.
+            </dd>
+          </div>
+        </dl>
+      </section>
       <section className="mt-12" aria-labelledby="compare-plans">
         <h2 id="compare-plans" className="text-2xl font-semibold">
           Compare included features
