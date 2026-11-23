@@ -174,24 +174,13 @@ export function PricingPlans() {
               "Advanced reports",
               "Migration Center",
               "Priority onboarding and support",
+              "WhatsApp reminders with message tracking",
             ].map((item) => (
               <li key={item} className="flex gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
                 <span>{item}</span>
               </li>
             ))}
-            <li className="flex gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
-              <span>
-                WhatsApp reminders and message status after clinic connection
-                and activation. Message approval may be required. Messages are
-                queued, and delivery depends on the provider. Messaging fees
-                may apply.{" "}
-                <span className="text-xs font-medium text-amber-700">
-                  Requires setup
-                </span>
-              </span>
-            </li>
           </ul>
           <Link
             href={contactPlanHref("professional")}
@@ -257,7 +246,9 @@ export function PricingPlans() {
           <div>
             <dt className="font-semibold text-zinc-900">WhatsApp usage</dt>
             <dd className="text-zinc-600">
-              Confirm any message allowance and provider charges before activation.
+              Connect your clinic&apos;s WhatsApp number to get started. Some
+              messages may need approval, and delivery depends on the provider.
+              Confirm any message allowance and fees before activation.
             </dd>
           </div>
           <div>
