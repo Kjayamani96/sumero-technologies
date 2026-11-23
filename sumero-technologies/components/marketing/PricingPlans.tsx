@@ -170,6 +170,7 @@ export function PricingPlans() {
               "Medicine Counter",
               "Attendance, roster and leave operations",
               "Workforce analytics",
+              "Payroll workspace and staff payslips",
               "Owner financial dashboards",
               "Advanced reports",
               "Migration Center",
@@ -338,6 +339,12 @@ export function PricingPlans() {
                 ],
                 [
                   "Attendance, rosters and leave",
+                  "—",
+                  "Included",
+                  "Per contracted branch",
+                ],
+                [
+                  "Payroll workspace and staff payslips",
                   "—",
                   "Included",
                   "Per contracted branch",

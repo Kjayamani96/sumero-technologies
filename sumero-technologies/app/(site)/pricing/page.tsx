@@ -244,9 +244,8 @@ export default function PricingPage() {
             ))}
           </div>
           <p className="mt-6 text-sm leading-7 text-slate-600">
-            Group clinic arrangements follow the agreed branch scope. Payroll, a
-            general ledger and AI clinical assistance are not standard plan
-            features.
+            Group clinic arrangements follow the agreed branch scope. A general
+            ledger and AI clinical assistance are not standard plan features.
           </p>
 
           <p className="mt-10 text-sm leading-relaxed text-zinc-500">
