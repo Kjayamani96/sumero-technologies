@@ -52,10 +52,9 @@ export const clinicContent = {
         "Share a public feedback page and QR code, with an optional Google Review link. Insights use recorded clinic data; stock-planning estimates support staff review.",
       ],
     ],
-    pricingTitle: "Clear starting prices, with setup shown separately",
+    pricingTitle: "Monthly and annual subscription prices",
     per: "per clinic / month",
     annual: "Annual subscription",
-    onboarding: "One-time onboarding",
     essential:
       "One branch, up to two doctors and eight staff accounts. Core registration, EMR, appointments, queue, basic dispensing, billing and receipts.",
     professional:
@@ -82,7 +81,7 @@ export const clinicContent = {
       ],
       [
         "How much does HealthOS cost in Malaysia?",
-        `Essential is ${formatRm(PRICING.essential.monthly)} per clinic per month or ${formatRm(PRICING.essential.annual)} per year, with ${formatRm(PRICING.onboarding.essential)} onboarding. Professional is ${formatRm(PRICING.professional.monthly)} per clinic per month or ${formatRm(PRICING.professional.annual)} per year, with ${formatRm(PRICING.onboarding.professional)} onboarding. Optional services and applicable taxes are separate.`,
+        `Essential is ${formatRm(PRICING.essential.monthly)} per clinic per month or ${formatRm(PRICING.essential.annual)} per year. Professional is ${formatRm(PRICING.professional.monthly)} per clinic per month or ${formatRm(PRICING.professional.annual)} per year. Optional services and applicable taxes are separate.`,
       ],
       [
         "Can I import details from MyKad?",
@@ -164,10 +163,9 @@ export const clinicContent = {
       ],
     ],
     pricingTitle:
-      "Harga permulaan yang jelas, dengan caj persediaan berasingan",
+      "Harga langganan bulanan dan tahunan",
     per: "setiap klinik / bulan",
     annual: "Langganan tahunan",
-    onboarding: "Caj persediaan sekali sahaja",
     essential:
       "Satu cawangan, sehingga dua doktor dan lapan akaun petugas. Pendaftaran, EMR, janji temu, giliran, pendispensan asas, bil dan resit.",
     professional:
@@ -194,7 +192,7 @@ export const clinicContent = {
       ],
       [
         "Berapakah harga HealthOS di Malaysia?",
-        `Essential berharga ${formatRm(PRICING.essential.monthly)} setiap klinik sebulan atau ${formatRm(PRICING.essential.annual)} setahun, dengan caj persediaan ${formatRm(PRICING.onboarding.essential)}. Professional berharga ${formatRm(PRICING.professional.monthly)} setiap klinik sebulan atau ${formatRm(PRICING.professional.annual)} setahun, dengan caj persediaan ${formatRm(PRICING.onboarding.professional)}. Perkhidmatan pilihan dan cukai yang berkenaan adalah berasingan.`,
+        `Essential berharga ${formatRm(PRICING.essential.monthly)} setiap klinik sebulan atau ${formatRm(PRICING.essential.annual)} setahun. Professional berharga ${formatRm(PRICING.professional.monthly)} setiap klinik sebulan atau ${formatRm(PRICING.professional.annual)} setahun. Perkhidmatan pilihan dan cukai yang berkenaan adalah berasingan.`,
       ],
       [
         "Bolehkah maklumat MyKad diimport?",

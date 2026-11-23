@@ -14,13 +14,13 @@ export const guideContent: Record<SiteLocale, Record<GuideId, Guide>> = {
       title:
         "Clinic software costs in Malaysia: subscription, setup and migration",
       description:
-        "Calculate HealthOS subscription and onboarding costs in Malaysia, and check migration, MyKad readers, training and optional connection charges before choosing a plan.",
-      answer: `SUMERO HealthOS Essential is ${formatRm(PRICING.essential.monthly)} per clinic per month or ${formatRm(PRICING.essential.annual)} per year, with ${formatRm(PRICING.onboarding.essential)} one-time onboarding. Professional is ${formatRm(PRICING.professional.monthly)} per month or ${formatRm(PRICING.professional.annual)} per year, with ${formatRm(PRICING.onboarding.professional)} onboarding. Budget for migration and optional services separately. These are SUMERO's published prices, not a market-wide price survey.`,
+        "Calculate HealthOS subscription costs in Malaysia, and check migration, MyKad readers, training and optional connection charges before choosing a plan.",
+      answer: `SUMERO HealthOS Essential is ${formatRm(PRICING.essential.monthly)} per clinic per month or ${formatRm(PRICING.essential.annual)} per year. Professional is ${formatRm(PRICING.professional.monthly)} per month or ${formatRm(PRICING.professional.annual)} per year. Budget for migration and optional services separately. These are SUMERO's published prices, not a market-wide price survey.`,
       sections: [
         {
-          heading: "Compare the subscription and onboarding together",
+          heading: "Compare monthly and annual subscriptions",
           paragraphs: [
-            "A monthly subscription is only one part of the buying decision. Compare twelve monthly payments plus onboarding with the annual subscription plus onboarding. The table below uses the published HealthOS prices and assumes one clinic for a full year.",
+            "Compare twelve monthly payments with one annual payment. The table below uses the published HealthOS prices and assumes one clinic for a full year.",
             "Essential covers one branch, up to two doctors and eight staff accounts. Professional covers one branch with routine staff accounts under fair use, and adds advanced inventory, suppliers, purchasing, panel receivables, workforce operations and advanced reporting.",
           ],
         },
@@ -32,7 +32,7 @@ export const guideContent: Record<SiteLocale, Record<GuideId, Guide>> = {
           ],
           checklist: [
             "Subscription and billing period",
-            "One-time onboarding and agreed training scope",
+            "Optional training and implementation services",
             "Migration scope, source formats and validation",
             "Equipment, optional connections and applicable SST",
             "Staff-account limits and branch access",
@@ -140,13 +140,13 @@ export const guideContent: Record<SiteLocale, Record<GuideId, Guide>> = {
     costs: {
       title: "Kos sistem pengurusan klinik: langganan, persediaan dan migrasi",
       description:
-        "Kira kos langganan dan persediaan HealthOS di Malaysia serta semak migrasi, pembaca MyKad, latihan dan caj sambungan pilihan sebelum memilih pelan.",
-      answer: `SUMERO HealthOS Essential berharga ${formatRm(PRICING.essential.monthly)} setiap klinik sebulan atau ${formatRm(PRICING.essential.annual)} setahun, dengan persediaan sekali sahaja ${formatRm(PRICING.onboarding.essential)}. Professional berharga ${formatRm(PRICING.professional.monthly)} sebulan atau ${formatRm(PRICING.professional.annual)} setahun, dengan persediaan ${formatRm(PRICING.onboarding.professional)}. Bajet migrasi dan perkhidmatan pilihan adalah berasingan. Ini ialah harga SUMERO yang diterbitkan, bukan tinjauan harga seluruh pasaran.`,
+        "Kira kos langganan HealthOS di Malaysia serta semak migrasi, pembaca MyKad, latihan dan caj sambungan pilihan sebelum memilih pelan.",
+      answer: `SUMERO HealthOS Essential berharga ${formatRm(PRICING.essential.monthly)} setiap klinik sebulan atau ${formatRm(PRICING.essential.annual)} setahun. Professional berharga ${formatRm(PRICING.professional.monthly)} sebulan atau ${formatRm(PRICING.professional.annual)} setahun. Bajet migrasi dan perkhidmatan pilihan adalah berasingan. Ini ialah harga SUMERO yang diterbitkan, bukan tinjauan harga seluruh pasaran.`,
       sections: [
         {
-          heading: "Bandingkan langganan bersama caj persediaan",
+          heading: "Bandingkan langganan bulanan dan tahunan",
           paragraphs: [
-            "Langganan bulanan hanyalah satu bahagian dalam keputusan pembelian. Bandingkan dua belas bayaran bulanan bersama persediaan dengan langganan tahunan bersama persediaan. Jadual di bawah menggunakan harga HealthOS yang diterbitkan untuk satu klinik sepanjang tahun.",
+            "Bandingkan dua belas bayaran bulanan dengan satu bayaran tahunan. Jadual di bawah menggunakan harga HealthOS yang diterbitkan untuk satu klinik sepanjang tahun.",
             "Essential meliputi satu cawangan, sehingga dua doktor dan lapan akaun petugas. Professional meliputi satu cawangan dengan akaun petugas rutin tertakluk pada penggunaan saksama, serta inventori lanjutan, pembekal, pembelian, penghutang panel, operasi tenaga kerja dan laporan lanjutan.",
           ],
         },
@@ -158,7 +158,7 @@ export const guideContent: Record<SiteLocale, Record<GuideId, Guide>> = {
           ],
           checklist: [
             "Langganan dan tempoh bil",
-            "Persediaan sekali sahaja dan skop latihan",
+            "Latihan dan perkhidmatan pelaksanaan pilihan",
             "Skop migrasi, format sumber dan pengesahan",
             "Peralatan, sambungan pilihan dan SST jika berkenaan",
             "Had akaun petugas dan akses cawangan",

@@ -192,8 +192,7 @@ export function SumeroHealthOSContent() {
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">
             Essential starts at {formatRm(PRICING.essential.monthly)} per clinic per month;
-            Professional is {formatRm(PRICING.professional.monthly)}. One-time onboarding
-            and optional services are separate. Read the clinic software guide in{" "}
+            Professional is {formatRm(PRICING.professional.monthly)}. Optional services are priced separately. Read the clinic software guide in{" "}
             <Link className="text-blue-700 underline" href="/clinic-management-system-malaysia">English</Link>{" "}
             or <Link className="text-blue-700 underline" href="/ms/sistem-pengurusan-klinik" hrefLang="ms-MY" lang="ms">Bahasa Malaysia</Link>.
           </p>
@@ -250,8 +249,7 @@ export function SumeroHealthOSContent() {
           <h3 className="text-xl font-semibold text-slate-900">Plan and setup for panel billing</h3>
           <p className="mt-2 max-w-3xl leading-7 text-slate-600">
             Professional includes panel companies, invoices and receivables at{" "}
-            {formatRm(PRICING.professional.monthly)} per clinic per month, with{" "}
-            {formatRm(PRICING.onboarding.professional)} one-time onboarding.
+            {formatRm(PRICING.professional.monthly)} per clinic per month.
             Group plans include Professional capabilities for each contracted branch.
           </p>
           <p className="mt-3 max-w-3xl leading-7 text-slate-600">
@@ -265,7 +263,7 @@ export function SumeroHealthOSContent() {
         <p className="mt-8 max-w-3xl leading-7 text-slate-600">
           For a single branch with up to two doctors and eight staff accounts,
           Essential starts at {formatRm(PRICING.essential.monthly)} per clinic
-          per month, with a separate onboarding fee.{" "}
+          per month.{" "}
           <Link href="/pricing" className="font-semibold text-blue-700 underline">
             Compare pricing and included features
           </Link>

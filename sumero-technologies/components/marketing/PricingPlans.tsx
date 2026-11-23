@@ -20,7 +20,6 @@ export function PricingPlans() {
   const [billing, setBilling] = useState<BillingPeriod>("monthly");
 
   const billingUnit = billing === "monthly" ? "per clinic per month" : "per clinic per year";
-  const monthsInFirstYear = billing === "monthly" ? 12 : 1;
   const essentialPrice = PRICING.essential[billing];
   const professionalPrice = PRICING.professional[billing];
 
@@ -67,7 +66,7 @@ export function PricingPlans() {
           </button>
         </div>
         <p className="text-sm text-zinc-500">
-          Prices exclude SST where applicable.
+          No one-time onboarding fee for Essential or Professional. Prices exclude SST where applicable.
         </p>
       </div>
 
@@ -86,14 +85,6 @@ export function PricingPlans() {
             <span className="ml-2 inline-block text-sm font-normal text-zinc-600">
               {billingUnit}
             </span>
-          </p>
-          <p className="mt-2 text-sm leading-6 text-zinc-600">
-            {formatRm(PRICING.onboarding.essential)} one-time onboarding
-            <br />
-            <strong className="font-semibold text-zinc-900">
-              {formatRm(essentialPrice * monthsInFirstYear + PRICING.onboarding.essential)}
-            </strong>{" "}
-            for the first year with onboarding, before SST and add-ons
           </p>
           <ul className="mt-4 space-y-1.5 text-sm text-zinc-600">
             <li>One branch</li>
@@ -145,14 +136,6 @@ export function PricingPlans() {
             <span className="ml-2 inline-block text-sm font-normal text-zinc-600">
               {billingUnit}
             </span>
-          </p>
-          <p className="mt-2 text-sm leading-6 text-zinc-600">
-            {formatRm(PRICING.onboarding.professional)} one-time onboarding
-            <br />
-            <strong className="font-semibold text-zinc-900">
-              {formatRm(professionalPrice * monthsInFirstYear + PRICING.onboarding.professional)}
-            </strong>{" "}
-            for the first year with onboarding, before SST and add-ons
           </p>
           <ul className="mt-4 space-y-1.5 text-sm text-zinc-600">
             <li>One branch</li>

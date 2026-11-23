@@ -20,12 +20,8 @@ export const PRICING = {
   founding: {
     monthly: 199,
     months: 12,
-    onboarding: 390,
-    professionalOnboardingStandard: 890,
   },
   onboarding: {
-    essential: 390,
-    professional: 890,
     migrationFrom: 750,
     onsiteDay: 800,
     prioritySupportFrom: 250,

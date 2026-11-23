@@ -14,19 +14,11 @@ import { PRICING, formatRm } from "@/lib/pricing";
 export const metadata: Metadata = pageMetadata({
   title: "Clinic Software Pricing Malaysia | SUMERO HealthOS",
   description:
-    "SUMERO HealthOS Essential costs RM149 and Professional costs RM299 per clinic per month. Compare annual billing, one-time setup fees and plan features.",
+    "SUMERO HealthOS Essential costs RM149 and Professional costs RM299 per clinic per month. Compare annual billing, optional services and plan features.",
   path: "/pricing",
 });
 
 const addOns = [
-  {
-    service: "Essential guided setup and one remote training",
-    price: formatRm(PRICING.onboarding.essential),
-  },
-  {
-    service: "Professional setup, configuration and two remote trainings",
-    price: formatRm(PRICING.onboarding.professional),
-  },
   {
     service: "Structured patient/catalogue spreadsheet migration",
     price: `From ${formatRm(PRICING.onboarding.migrationFrom)}`,
@@ -72,9 +64,7 @@ export default function PricingPage() {
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg">
               Essential costs {formatRm(PRICING.essential.monthly)} and
               Professional costs {formatRm(PRICING.professional.monthly)} per
-              clinic per month. One-time onboarding costs{" "}
-              {formatRm(PRICING.onboarding.essential)} for Essential or{" "}
-              {formatRm(PRICING.onboarding.professional)} for Professional.
+              clinic per month.
             </p>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-600">
               Both plans cover one branch. Group pricing is quoted based on
@@ -82,7 +72,7 @@ export default function PricingPage() {
               <Link href={GUIDE_PATHS.costs.en} className="text-blue-700 underline">
                 first-year cost comparison
               </Link>{" "}
-              for monthly and annual billing, including onboarding.
+              for monthly and annual billing.
             </p>
           </div>
 
@@ -111,7 +101,6 @@ export default function PricingPage() {
               "Maximum five clinics",
               "45-day guided pilot",
               `Professional plan at ${formatRm(PRICING.founding.monthly)}/month for the first ${PRICING.founding.months} paid months`,
-              `Professional onboarding reduced from ${formatRm(PRICING.founding.professionalOnboardingStandard)} to ${formatRm(PRICING.founding.onboarding)}`,
               "Guided configuration and remote training",
               "Weekly feedback during the pilot",
               "Permission to request a testimonial or case study after a successful rollout",
@@ -154,9 +143,8 @@ export default function PricingPage() {
             Implementation and optional services
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-600">
-            Onboarding fees cover configuration, migration preparation, training
-            and go-live support. They are kept separate so clinics can see
-            exactly what they are paying for.
+            Optional services are priced separately. Complex migrations, custom
+            integrations and on-site rollouts are quoted based on scope.
           </p>
 
           {/* Desktop table */}

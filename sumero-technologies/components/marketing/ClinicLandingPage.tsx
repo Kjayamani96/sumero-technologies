@@ -99,7 +99,7 @@ export function ClinicLandingPage({ locale }: { locale: SiteLocale }) {
                   {formatRm(PRICING.professional.monthly)} per clinic per month.
                   Both plans cover one branch. See{" "}
                   <Link href="#pricing" className="text-blue-700 underline">
-                    annual prices and onboarding fees
+                    annual subscription prices
                   </Link>
                   .
                 </p>
@@ -270,12 +270,6 @@ export function ClinicLandingPage({ locale }: { locale: SiteLocale }) {
                   <dt>{c.annual}</dt>
                   <dd className="font-semibold">
                     {formatRm(PRICING[plan].annual)}
-                  </dd>
-                </div>
-                <div className="flex flex-wrap justify-between gap-2">
-                  <dt>{c.onboarding}</dt>
-                  <dd className="font-semibold">
-                    {formatRm(PRICING.onboarding[plan])}
                   </dd>
                 </div>
               </dl>

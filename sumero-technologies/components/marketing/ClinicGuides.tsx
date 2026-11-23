@@ -28,12 +28,12 @@ const labels = {
     home: "Home",
     plans: "Compare full plans",
     contact: "Book a demo",
-    costs: "HealthOS first-year subscription and onboarding",
+    costs: "HealthOS first-year subscription cost",
     costNote:
-      "One clinic, twelve months. Excludes migration, equipment, optional services and SST if applicable. Onboarding is charged once. Group clinics receive a scoped quotation.",
+      "One clinic, twelve months. Excludes migration, equipment, optional services and SST if applicable. Group clinics receive a scoped quotation.",
     plan: "Plan",
-    monthly: "12 monthly payments + onboarding",
-    annual: "Annual subscription + onboarding",
+    monthly: "12 monthly payments",
+    annual: "Annual subscription",
     nextYear: "Annual renewal subscription, before optional services",
     preview: "Fictional workflow example",
     resources: "Clinic guides",
@@ -54,12 +54,12 @@ const labels = {
     home: "Utama",
     plans: "Bandingkan pelan penuh (English)",
     contact: "Tempah demo",
-    costs: "Langganan dan persediaan HealthOS pada tahun pertama",
+    costs: "Kos langganan HealthOS pada tahun pertama",
     costNote:
-      "Satu klinik, dua belas bulan. Tidak termasuk migrasi, peralatan, perkhidmatan pilihan dan SST jika berkenaan. Persediaan dicaj sekali sahaja. Kumpulan klinik menerima sebut harga mengikut skop.",
+      "Satu klinik, dua belas bulan. Tidak termasuk migrasi, peralatan, perkhidmatan pilihan dan SST jika berkenaan. Kumpulan klinik menerima sebut harga mengikut skop.",
     plan: "Pelan",
-    monthly: "12 bayaran bulanan + persediaan",
-    annual: "Langganan tahunan + persediaan",
+    monthly: "12 bayaran bulanan",
+    annual: "Langganan tahunan",
     nextYear: "Pembaharuan langganan tahunan, sebelum perkhidmatan pilihan",
     preview: "Contoh aliran kerja rekaan",
     resources: "Panduan klinik",
@@ -327,16 +327,10 @@ export function ClinicGuide({
                                 {PRICING[plan].name}
                               </th>
                               <td className="p-4">
-                                {formatRm(
-                                  PRICING[plan].monthly * 12 +
-                                    PRICING.onboarding[plan],
-                                )}
+                                {formatRm(PRICING[plan].monthly * 12)}
                               </td>
                               <td className="p-4">
-                                {formatRm(
-                                  PRICING[plan].annual +
-                                    PRICING.onboarding[plan],
-                                )}
+                                {formatRm(PRICING[plan].annual)}
                               </td>
                               <td className="p-4">
                                 {formatRm(PRICING[plan].annual)}
