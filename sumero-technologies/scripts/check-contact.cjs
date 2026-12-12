@@ -33,7 +33,7 @@ function compile(path, requires, env = {}) {
     emails = {
       send: async (data) => {
         sends++;
-        assert.equal(data.to, "test@example.invalid");
+        assert.equal(data.to, "contact@sumerotech.com");
         if (mode === "throw") throw new Error("private failure");
         return mode === "error"
           ? { error: { message: "private error" } }
@@ -65,7 +65,6 @@ function compile(path, requires, env = {}) {
   const configured = handler({
     RESEND_API_KEY: "mock-key",
     CONTACT_FROM_EMAIL: "test@example.invalid",
-    CONTACT_TO_EMAIL: "test@example.invalid",
   });
   let count = 0;
   for (const value of [
@@ -89,11 +88,12 @@ function compile(path, requires, env = {}) {
   for (const env of [
     {},
     { RESEND_API_KEY: "mock" },
-    { RESEND_API_KEY: "mock", CONTACT_FROM_EMAIL: "mock" },
   ]) {
     const res = await handler(env)(request(valid));
     assert.equal(res.status, 503);
-    assert.equal((await res.json()).success, false);
+    const data = await res.json();
+    assert.equal(data.success, false);
+    assert.match(data.message, /contact@sumerotech\.com/);
     count++;
   }
   const large = await configured(request("x".repeat(16001)));
@@ -131,6 +131,7 @@ function compile(path, requires, env = {}) {
     const data = await res.json();
     assert.equal(data.success, false);
     assert.ok(!data.message.includes("private"));
+    assert.match(data.message, /contact@sumerotech\.com/);
     count++;
   }
   console.log(

@@ -1,3 +1,4 @@
+export const CONTACT_EMAIL = "contact@sumerotech.com";
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const PHONE_PATTERN = /^\+?[\d\s().-]{7,25}$/;
 export type ContactPayload = {

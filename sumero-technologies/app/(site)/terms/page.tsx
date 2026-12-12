@@ -119,10 +119,10 @@ export default function TermsPage() {
             <p className="mt-3">
               Questions about these terms:{" "}
               <a
-                href="mailto:support@sumerotech.com"
+                href="mailto:contact@sumerotech.com"
                 className="font-medium text-sky-700 hover:text-sky-600"
               >
-                support@sumerotech.com
+                contact@sumerotech.com
               </a>
               . See also our{" "}
               <Link

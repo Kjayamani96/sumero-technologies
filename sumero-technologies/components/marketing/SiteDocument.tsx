@@ -42,7 +42,7 @@ export function SiteDocument({
                   alternateName: "SUMERO Technologies",
                   url: SITE_URL,
                   logo: `${SITE_URL}/brand/sumero-technologies-horizontal.png`,
-                  email: "support@sumerotech.com",
+                  email: "hello@sumerotech.com",
                   areaServed: { "@type": "Country", name: "Malaysia" },
                 },
                 {

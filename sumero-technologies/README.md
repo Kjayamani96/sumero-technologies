@@ -89,7 +89,7 @@ Only this company website was edited. The clinic application was not accessed or
 
 ### Contact delivery setup
 
-The existing email SDK is retained. Local `RESEND_API_KEY` is present, but `CONTACT_FROM_EMAIL` and `CONTACT_TO_EMAIL` are missing. The endpoint therefore returns HTTP 503 with a clear support-email fallback; it never reports false success. Set a verified sender and approved recipient in deployment configuration, with the API key server-side. Example variable names are also in `.env.example` (ignored by the existing `.env*` rule).
+The existing email SDK is retained. Contact and demo forms send to `contact@sumerotech.com`. Set `CONTACT_FROM_EMAIL` to a verified sender and configure `RESEND_API_KEY` server-side. If either setting is missing, the endpoint returns HTTP 503 and directs visitors to email the contact alias. Example variable names are also in `.env.example` (ignored by the existing `.env*` rule).
 
 Success means the email service accepted the submission, not confirmed inbox delivery. No live email was sent in verification. A controlled inbox test remains necessary after configuration; then check loading, submitted confirmation and actual receipt at the approved destination.
 

@@ -1,7 +1,7 @@
 import { Resend } from "resend";
-import { validateContact } from "@/lib/contact";
+import { CONTACT_EMAIL, validateContact } from "@/lib/contact";
 
-const fallback = "Please email support@sumerotech.com.";
+const fallback = `Please email ${CONTACT_EMAIL}.`;
 const esc = (value: string) =>
   value
     .replaceAll("&", "&amp;")
@@ -34,8 +34,7 @@ export async function POST(req: Request) {
     return Response.json({ success: false, message: error }, { status: 400 });
   const key = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
-  const to = process.env.CONTACT_TO_EMAIL;
-  if (!key || !from || !to)
+  if (!key || !from)
     return Response.json(
       {
         success: false,
@@ -56,7 +55,7 @@ export async function POST(req: Request) {
   try {
     const { data, error: sendError } = await new Resend(key).emails.send({
       from,
-      to,
+      to: CONTACT_EMAIL,
       subject: "HealthOS demo / trial enquiry",
       ...(payload.email ? { replyTo: payload.email } : {}),
       text: rows.map(([k, v]) => `${k}: ${v || "—"}`).join("\n"),

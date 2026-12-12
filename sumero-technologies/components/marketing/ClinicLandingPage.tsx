@@ -158,7 +158,7 @@ export function ClinicLandingPage({ locale }: { locale: SiteLocale }) {
             >
               <dt className="font-semibold">{label}</dt>
               <dd className="leading-7 text-slate-600">
-                {value === "support@sumerotech.com" ? (
+                {value.endsWith("@sumerotech.com") ? (
                   <a
                     className="break-all text-blue-700 underline"
                     href={`mailto:${value}`}

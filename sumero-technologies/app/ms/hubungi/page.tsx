@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/contact";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/marketing/ContactForm";
@@ -49,10 +50,10 @@ export default function Page() {
             <p className="mt-8 text-sm">
               E-mel:{" "}
               <a
-                href="mailto:support@sumerotech.com"
+                href={`mailto:${CONTACT_EMAIL}`}
                 className="text-blue-700 underline"
               >
-                support@sumerotech.com
+                {CONTACT_EMAIL}
               </a>
             </p>
             <Link

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { validateContact } from "@/lib/contact";
+import { CONTACT_EMAIL, validateContact } from "@/lib/contact";
 const fieldClass =
   "mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base text-slate-900 focus:border-blue-700 focus:ring-2 focus:ring-blue-100";
 export function ContactForm({ locale = "en" }: { locale?: "en" | "ms" }) {
@@ -11,7 +11,7 @@ export function ContactForm({ locale = "en" }: { locale?: "en" | "ms" }) {
   const translateError = (message: string) => {
     if (!ms) return message;
     if (message.includes("not configured"))
-      return "Borang pertanyaan belum dikonfigurasi untuk penghantaran. Sila e-mel support@sumerotech.com.";
+      return `Borang pertanyaan belum dikonfigurasi untuk penghantaran. Sila e-mel ${CONTACT_EMAIL}.`;
     if (message.includes("email address or phone number so"))
       return "Masukkan alamat e-mel atau nombor telefon supaya kami dapat menghubungi anda.";
     if (message.includes("check your email"))
@@ -22,7 +22,7 @@ export function ContactForm({ locale = "en" }: { locale?: "en" | "ms" }) {
       return "Sila ringkaskan maklumat anda dan cuba lagi.";
     if (message.includes("Enter your name"))
       return "Masukkan nama anda, nama klinik dan keperluan utama, serta sahkan persetujuan untuk dihubungi.";
-    return "Pertanyaan anda tidak dapat disahkan. Sila cuba lagi atau e-mel support@sumerotech.com.";
+    return `Pertanyaan anda tidak dapat disahkan. Sila cuba lagi atau e-mel ${CONTACT_EMAIL}.`;
   };
   const params = useSearchParams();
   const [pending, setPending] = useState(false);
@@ -61,7 +61,7 @@ export function ContactForm({ locale = "en" }: { locale?: "en" | "ms" }) {
           if (!response.ok || result.success !== true)
             throw new Error(
               result.message ||
-                "We could not submit your enquiry. Please email support@sumerotech.com.",
+                `We could not submit your enquiry. Please email ${CONTACT_EMAIL}.`,
             );
           setSuccess(true);
           form.reset();
@@ -69,7 +69,7 @@ export function ContactForm({ locale = "en" }: { locale?: "en" | "ms" }) {
           setError(
             caught instanceof Error && caught.name !== "TimeoutError"
               ? caught.message
-              : "The request could not be confirmed. Please try again or email support@sumerotech.com.",
+              : `The request could not be confirmed. Please try again or email ${CONTACT_EMAIL}.`,
           );
         } finally {
           setPending(false);

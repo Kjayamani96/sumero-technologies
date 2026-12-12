@@ -205,8 +205,8 @@ export default function HomePage() {
               <p>
                 SUMERO TECHNOLOGIES operates sumerotech.com and develops SUMERO
                 HealthOS. For business and product enquiries, contact us at{" "}
-                <a href="mailto:support@sumerotech.com" className="font-medium text-sky-700 underline">
-                  support@sumerotech.com
+                <a href="mailto:hello@sumerotech.com" className="font-medium text-sky-700 underline">
+                  hello@sumerotech.com
                 </a>.
               </p>
               <p>

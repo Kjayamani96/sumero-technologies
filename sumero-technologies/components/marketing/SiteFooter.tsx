@@ -41,10 +41,10 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
             </Link>
           </nav>
           <a
-            href="mailto:support@sumerotech.com"
+            href="mailto:hello@sumerotech.com"
             className="mt-7 inline-block text-sm text-cyan-200"
           >
-            support@sumerotech.com
+            hello@sumerotech.com
           </a>
           <p className="mt-7 text-xs text-slate-400">
             © {new Date().getFullYear()} SUMERO TECHNOLOGIES. Hak cipta
@@ -189,10 +189,10 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
             reserved.
           </p>
           <a
-            href="mailto:support@sumerotech.com"
+            href="mailto:hello@sumerotech.com"
             className="transition hover:text-white"
           >
-            support@sumerotech.com
+            hello@sumerotech.com
           </a>
         </div>
       </div>

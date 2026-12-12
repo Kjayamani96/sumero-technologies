@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { pageMetadata, CONTACT_PAGES } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -82,10 +83,10 @@ export default function ContactPage() {
               <p className="mt-2">Legal business name and operator of sumerotech.com.</p>
               <p className="mt-4 font-medium text-zinc-700">Business email</p>
               <a
-                href="mailto:support@sumerotech.com"
+                href={`mailto:${CONTACT_EMAIL}`}
                 className="mt-1 block text-sky-700 hover:text-sky-600"
               >
-                support@sumerotech.com
+                {CONTACT_EMAIL}
               </a>
             </div>
           </div>
