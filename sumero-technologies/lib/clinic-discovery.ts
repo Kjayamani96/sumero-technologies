@@ -1,7 +1,7 @@
 import { PRICING, formatRm } from "./pricing";
 
-const essentialYear = formatRm(PRICING.essential.annual);
 const professionalYear = formatRm(PRICING.professional.annual);
+const multiBranchYear = formatRm(PRICING.multiBranch.annual);
 
 export const clinicDiscovery = {
   en: {
@@ -12,8 +12,8 @@ export const clinicDiscovery = {
       ["Developed by", "SUMERO Technologies"],
       ["Designed for", "Malaysian private clinics and GP clinic teams"],
       ["Access", "Web-based application; MyKad import uses a compatible reader connected to a Windows computer"],
-      ["Subscription", `${formatRm(PRICING.essential.monthly)} Essential or ${formatRm(PRICING.professional.monthly)} Professional per clinic per month`],
-      ["Setup", "No one-time onboarding fee for Essential or Professional"],
+      ["Subscription", `${formatRm(PRICING.professional.monthly)} Professional or ${formatRm(PRICING.multiBranch.monthly)} Multi-Branch for two branches per month`],
+      ["Setup", "No one-time onboarding fee for Professional or Multi-Branch"],
       ["Demo and sales enquiries", "sales@sumerotech.com"],
       ["Product support", "support@sumerotech.com"],
     ],
@@ -23,20 +23,20 @@ export const clinicDiscovery = {
     previewsIntro: "Explore populated examples of the HealthOS workflow. Switch each preview between day and night, edit the consultation example or select a dispensing stage. These are website demonstrations with fictional data, not live patient records.",
     consultation: "Consultation form: fictional notes, vitals and assessment",
     dispensing: "Dispensary: patients to dispense, awaiting payment and completed",
-    comparisonTitle: "Compare the two single-clinic plans",
+    comparisonTitle: "Compare plans by branch count",
     comparisonCaption: "Published HealthOS plan inclusions and subscription costs",
     columnFeature: "Feature or cost",
     comparisonRows: [
-      ["Clinic scope", "One branch", "One branch"],
-      ["Staff accounts", "Up to 2 doctors and 8 staff accounts", "Routine staff accounts under fair use"],
+      ["Clinic scope", "One branch", "Two branches"],
+      ["Staff accounts", "Routine staff accounts under fair use", "Routine staff accounts under fair use"],
       ["Registration, EMR, appointments and queue", "Included", "Included"],
       ["Basic dispensing, billing and receipts", "Included", "Included"],
-      ["Advanced inventory, suppliers and purchasing", "Professional plan", "Included"],
-      ["Panel receivables and workforce operations", "Professional plan", "Included"],
-      ["Advanced reporting", "Professional plan", "Included"],
-      ["Annual subscription", `${essentialYear} in year one`, `${professionalYear} in year one`],
+      ["Advanced inventory, suppliers and purchasing", "Included", "Included"],
+      ["Panel receivables and workforce operations", "Included", "Included"],
+      ["Advanced reporting", "Included", "Included"],
+      ["Annual subscription", `${professionalYear} in year one`, `${multiBranchYear} in year one`],
     ],
-    comparisonNote: "Year-one totals use annual billing and exclude migration, optional services and SST if applicable. MyKad import, WhatsApp connection, e-Invoice activation and newer feature allocation are scoped in the clinic proposal. Group clinics receive a separate quotation.",
+    comparisonNote: "Year-one totals use annual billing and exclude migration, optional services and SST if applicable. MyKad import, WhatsApp connection, e-Invoice activation and newer feature allocation are scoped in the clinic proposal.",
     checklistTitle: "How to choose clinic software in Malaysia",
     checklistIntro: "Use these questions during any supplier demonstration, including a HealthOS demo. Compare the work your team needs to complete, the total cost and the implementation arrangements.",
     checklist: [
@@ -47,7 +47,7 @@ export const clinicDiscovery = {
     ],
     faqs: [
       ["Is SUMERO HealthOS clinic software for Malaysia?", "Yes. SUMERO HealthOS is web-based clinic software developed by SUMERO Technologies for Malaysian private clinics. It connects patient registration, consultation records, dispensing, billing and follow-up. A demo can show the workflow against your clinic's requirements."],
-      ["What is the first-year cost of HealthOS?", `With annual billing, Essential costs ${essentialYear} for the annual subscription; Professional costs ${professionalYear}. These totals exclude migration, optional services and SST if applicable. Monthly subscriptions are also available.`],
+      ["What is the first-year cost of HealthOS?", `With annual billing, Professional costs ${professionalYear} for one branch. Multi-Branch costs ${multiBranchYear} for two branches. These totals exclude migration, optional services and SST if applicable. Monthly subscriptions are also available.`],
       ["How can a Malaysian clinic evaluate HealthOS?", "Request a demo with your branch count, current system and main requirement. Ask to see a complete patient visit, consultation form, dispensing stages, labels and receipts, then review the plan, migration and setup proposal. Trial availability and terms are confirmed by the team."],
     ],
   },
@@ -59,8 +59,8 @@ export const clinicDiscovery = {
       ["Dibangunkan oleh", "SUMERO Technologies"],
       ["Direka untuk", "Klinik swasta dan pasukan klinik am (GP) di Malaysia"],
       ["Akses", "Aplikasi berasaskan web; import MyKad menggunakan pembaca yang serasi dan disambungkan ke komputer Windows"],
-      ["Langganan", `${formatRm(PRICING.essential.monthly)} Essential atau ${formatRm(PRICING.professional.monthly)} Professional setiap klinik sebulan`],
-      ["Persediaan", "Tiada caj persediaan sekali sahaja untuk Essential atau Professional"],
+      ["Langganan", `${formatRm(PRICING.professional.monthly)} Professional atau ${formatRm(PRICING.multiBranch.monthly)} Multi-Branch untuk dua cawangan sebulan`],
+      ["Persediaan", "Tiada caj persediaan sekali sahaja untuk Professional atau Multi-Branch"],
       ["Pertanyaan demo dan jualan", "sales@sumerotech.com"],
       ["Sokongan produk", "support@sumerotech.com"],
     ],
@@ -70,20 +70,20 @@ export const clinicDiscovery = {
     previewsIntro: "Terokai contoh aliran kerja HealthOS yang telah diisi. Tukar setiap pratonton antara mod siang dan malam, sunting contoh konsultasi atau pilih peringkat pendispensan. Ini ialah demonstrasi laman web dengan data rekaan, bukan rekod pesakit sebenar. Antara muka contoh dipaparkan dalam bahasa Inggeris.",
     consultation: "Borang konsultasi: nota, tanda vital dan penilaian rekaan",
     dispensing: "Dispensari: menunggu ubat, menunggu bayaran dan selesai",
-    comparisonTitle: "Bandingkan dua pelan untuk satu klinik",
+    comparisonTitle: "Bandingkan pelan mengikut bilangan cawangan",
     comparisonCaption: "Fungsi pelan dan kos langganan HealthOS yang diterbitkan",
     columnFeature: "Fungsi atau kos",
     comparisonRows: [
-      ["Skop klinik", "Satu cawangan", "Satu cawangan"],
-      ["Akaun petugas", "Sehingga 2 doktor dan 8 akaun petugas", "Akaun petugas rutin tertakluk pada penggunaan saksama"],
+      ["Skop klinik", "Satu cawangan", "Dua cawangan"],
+      ["Akaun petugas", "Akaun petugas rutin tertakluk pada penggunaan saksama", "Akaun petugas rutin tertakluk pada penggunaan saksama"],
       ["Pendaftaran, EMR, janji temu dan giliran", "Termasuk", "Termasuk"],
       ["Pendispensan asas, bil dan resit", "Termasuk", "Termasuk"],
-      ["Inventori lanjutan, pembekal dan pembelian", "Pelan Professional", "Termasuk"],
-      ["Penghutang panel dan operasi tenaga kerja", "Pelan Professional", "Termasuk"],
-      ["Laporan lanjutan", "Pelan Professional", "Termasuk"],
-      ["Langganan tahunan", `${essentialYear} pada tahun pertama`, `${professionalYear} pada tahun pertama`],
+      ["Inventori lanjutan, pembekal dan pembelian", "Termasuk", "Termasuk"],
+      ["Penghutang panel dan operasi tenaga kerja", "Termasuk", "Termasuk"],
+      ["Laporan lanjutan", "Termasuk", "Termasuk"],
+      ["Langganan tahunan", `${professionalYear} pada tahun pertama`, `${multiBranchYear} pada tahun pertama`],
     ],
-    comparisonNote: "Jumlah tahun pertama menggunakan bil tahunan dan tidak termasuk migrasi, perkhidmatan pilihan serta SST jika berkenaan. Import MyKad, sambungan WhatsApp, pengaktifan e-Invois dan kelayakan fungsi baharu diperincikan dalam cadangan klinik. Kumpulan klinik menerima sebut harga berasingan.",
+    comparisonNote: "Jumlah tahun pertama menggunakan bil tahunan dan tidak termasuk migrasi, perkhidmatan pilihan serta SST jika berkenaan. Import MyKad, sambungan WhatsApp, pengaktifan e-Invois dan kelayakan fungsi baharu diperincikan dalam cadangan klinik.",
     checklistTitle: "Cara memilih sistem pengurusan klinik di Malaysia",
     checklistIntro: "Gunakan soalan ini semasa demonstrasi mana-mana pembekal, termasuk demo HealthOS. Bandingkan kerja yang perlu disiapkan oleh pasukan, jumlah kos dan aturan pelaksanaan.",
     checklist: [
@@ -94,7 +94,7 @@ export const clinicDiscovery = {
     ],
     faqs: [
       ["Adakah SUMERO HealthOS sistem pengurusan klinik untuk Malaysia?", "Ya. SUMERO HealthOS ialah sistem pengurusan klinik berasaskan web yang dibangunkan oleh SUMERO Technologies untuk klinik swasta di Malaysia. Ia menghubungkan pendaftaran pesakit, rekod konsultasi, pendispensan, bil dan susulan. Demo boleh menunjukkan aliran kerja mengikut keperluan klinik anda."],
-      ["Berapakah kos tahun pertama HealthOS?", `Dengan bil tahunan, Essential berjumlah ${essentialYear} untuk langganan tahunan; Professional berjumlah ${professionalYear}. Jumlah ini tidak termasuk migrasi, perkhidmatan pilihan dan SST jika berkenaan. Langganan bulanan turut tersedia.`],
+      ["Berapakah kos tahun pertama HealthOS?", `Dengan bil tahunan, Professional berjumlah ${professionalYear} untuk satu cawangan. Multi-Branch berjumlah ${multiBranchYear} untuk dua cawangan. Jumlah ini tidak termasuk migrasi, perkhidmatan pilihan dan SST jika berkenaan. Langganan bulanan turut tersedia.`],
       ["Bagaimanakah klinik di Malaysia boleh menilai HealthOS?", "Mohon demo dengan menyatakan bilangan cawangan, sistem semasa dan keperluan utama. Minta ditunjukkan lawatan pesakit lengkap, borang konsultasi, peringkat pendispensan, label dan resit, kemudian semak cadangan pelan, migrasi serta persediaan. Ketersediaan dan terma percubaan disahkan oleh pasukan."],
     ],
   },

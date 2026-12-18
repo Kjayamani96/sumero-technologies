@@ -19,9 +19,8 @@ function track(event: string, detail?: Record<string, string>) {
 export function PricingPlans() {
   const [billing, setBilling] = useState<BillingPeriod>("monthly");
 
-  const billingUnit = billing === "monthly" ? "per clinic per month" : "per clinic per year";
-  const essentialPrice = PRICING.essential[billing];
-  const professionalPrice = PRICING.professional[billing];
+  const unit = billing === "monthly" ? "month" : "year";
+  const extra = PRICING.multiBranch.extra[billing];
 
   return (
     <div>
@@ -61,64 +60,16 @@ export function PricingPlans() {
           >
             Annual
             <span className="ml-1.5 text-xs font-medium text-sky-700">
-              ~2 months free
+              2 months free
             </span>
           </button>
         </div>
         <p className="text-sm text-zinc-500">
-          No one-time onboarding fee for Essential or Professional. Prices exclude SST where applicable.
+          No one-time onboarding fee for either plan. Prices exclude SST where applicable.
         </p>
       </div>
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-3">
-        {/* Essential */}
-        <article className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
-            Essential
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-            For independent clinics that need a dependable daily workflow
-            without unnecessary complexity.
-          </p>
-          <p className="mt-6 text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
-            {formatRm(essentialPrice)}
-            <span className="ml-2 inline-block text-sm font-normal text-zinc-600">
-              {billingUnit}
-            </span>
-          </p>
-          <ul className="mt-4 space-y-1.5 text-sm text-zinc-600">
-            <li>One branch</li>
-            <li>Up to two doctors</li>
-            <li>Up to eight staff accounts</li>
-          </ul>
-          <ul className="mt-6 flex-1 space-y-2.5 border-t border-zinc-100 pt-6 text-sm text-zinc-700">
-            {[
-              "Patient registration and EMR",
-              "Appointments, queue and Queue TV",
-              "Consultations, prescriptions, MC and referrals",
-              "Basic dispensing, billing and receipts",
-              "Standard inventory and stock visibility",
-              "Core roles and audit history",
-              "Manual WhatsApp reminder workflow",
-              "Clinic branding",
-              "Standard reports",
-              "Standard email support",
-            ].map((item) => (
-              <li key={item} className="flex gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href={contactPlanHref("essential")}
-            onClick={() => track("essential_demo_clicked")}
-            className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-800 transition hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
-          >
-            Book an Essential demo
-          </Link>
-        </article>
-
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
         {/* Professional */}
         <article className="relative flex flex-col rounded-2xl border-2 border-sky-500 bg-white p-6 shadow-md sm:p-8">
           <span className="absolute -top-3 left-6 rounded-full bg-sky-600 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
@@ -132,9 +83,9 @@ export function PricingPlans() {
             inventory, workforce and financial operations.
           </p>
           <p className="mt-6 text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
-            {formatRm(professionalPrice)}
+            {formatRm(PRICING.professional[billing])}
             <span className="ml-2 inline-block text-sm font-normal text-zinc-600">
-              {billingUnit}
+              per {unit} for one branch
             </span>
           </p>
           <ul className="mt-4 space-y-1.5 text-sm text-zinc-600">
@@ -144,20 +95,12 @@ export function PricingPlans() {
           </ul>
           <ul className="mt-6 flex-1 space-y-2.5 border-t border-zinc-100 pt-6 text-sm text-zinc-700">
             {[
-              "Everything in Essential",
-              "Advanced inventory",
-              "Suppliers and purchase orders",
-              "Batch, expiry and adjustment control",
-              "Panel companies, invoices and receivables",
-              "Partial-payment and reminder tracking",
-              "Medicine Counter",
-              "Attendance, roster and leave operations",
-              "Workforce analytics",
-              "Payroll workspace and staff payslips",
-              "Owner financial dashboards",
-              "Advanced reports",
-              "Migration Center",
-              "Priority onboarding and support",
+              "Appointments, queue, EMR and consultations",
+              "Dispensing, billing and receipts",
+              "Inventory, batch tracking and purchase orders",
+              "Panel invoicing and receivables",
+              "Attendance, leave, payroll and payslips",
+              "Financial dashboards and advanced reports",
               "WhatsApp reminders with message tracking",
             ].map((item) => (
               <li key={item} className="flex gap-2">
@@ -175,20 +118,24 @@ export function PricingPlans() {
           </Link>
         </article>
 
-        {/* Group */}
         <article className="flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
-            Group
+            Multi-Branch
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-            For operators planning a controlled rollout across three or more
-            clinic branches.
+            For clinic owners managing two or more branches under one subscription.
           </p>
           <p className="mt-6 text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
-            Custom quotation
+            {formatRm(PRICING.multiBranch[billing])}
+            <span className="ml-2 inline-block text-sm font-normal text-zinc-600">
+              per {unit} for two branches
+            </span>
           </p>
-          <p className="mt-2 text-sm leading-6 text-zinc-600">
-            Pricing depends on branch count, migration, training and rollout scope.
+          <p className="mt-4 text-sm font-medium text-sky-800">
+            Add {formatRm(extra)} per {unit} for each additional branch.
+          </p>
+          <p className="mt-2 text-sm text-zinc-600">
+            Three branches cost {formatRm(PRICING.multiBranch[billing] + extra)} per {unit} in total.
           </p>
           <ul className="mt-6 flex-1 space-y-2.5 border-t border-zinc-100 pt-6 text-sm text-zinc-700">
             {[
@@ -197,8 +144,7 @@ export function PricingPlans() {
               "Central rollout support",
               "Branch migration planning",
               "Named account contact",
-              "Custom training and support terms",
-              "Custom data migration scope",
+              "Training and migration scoped separately",
             ].map((item) => (
               <li key={item} className="flex gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-500" />
@@ -207,11 +153,11 @@ export function PricingPlans() {
             ))}
           </ul>
           <Link
-            href={contactPlanHref("group")}
-            onClick={() => track("group_enquiry_clicked")}
+            href={contactPlanHref("multiBranch")}
+            onClick={() => track("multi_branch_demo_clicked")}
             className="mt-8 inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-800 transition hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40"
           >
-            Discuss a group rollout
+            Book a Multi-Branch demo
           </Link>
         </article>
       </div>
@@ -223,7 +169,7 @@ export function PricingPlans() {
           <div>
             <dt className="font-semibold text-zinc-900">Account limits</dt>
             <dd className="text-zinc-600">
-              Ask about extra Essential seats or how Professional fair use applies
+              Ask how staff account limits and fair use apply
               to your clinic&apos;s staff count.
             </dd>
           </div>
@@ -262,12 +208,11 @@ export function PricingPlans() {
         >
           <table className="w-full min-w-[560px] text-left text-sm">
             <caption className="sr-only">
-              Existing HealthOS plan entitlements. Additional setup-dependent
-              capabilities are listed below.
+              HealthOS features and branch pricing by plan.
             </caption>
             <thead className="bg-slate-50">
               <tr>
-                {["Feature", "Essential", "Professional", "Group"].map(
+                {["Feature", "Professional", "Multi-Branch"].map(
                   (label) => (
                     <th key={label} scope="col" className="p-4 font-semibold">
                       {label}
@@ -278,85 +223,19 @@ export function PricingPlans() {
             </thead>
             <tbody>
               {[
-                [
+                ["Branches included", "One", "Two"],
+                ["Additional branches", "Switch to Multi-Branch", `${formatRm(extra)} per branch per ${unit}`],
+                ...[
                   "Registration, EMR, appointments and queue",
-                  "Included",
-                  "Included",
-                  "Per contracted branch",
-                ],
-                [
                   "Consultation, prescriptions, MC and referrals",
-                  "Included",
-                  "Included",
-                  "Per contracted branch",
-                ],
-                [
-                  "Basic dispensing, billing and receipts",
-                  "Included",
-                  "Included",
-                  "Per contracted branch",
-                ],
-                [
-                  "Standard inventory, roles and audit history",
-                  "Included",
-                  "Included",
-                  "Per contracted branch",
-                ],
-                [
-                  "Manual WhatsApp reminder workflow",
-                  "Included",
-                  "Included",
-                  "Per contracted branch",
-                ],
-                [
-                  "Advanced inventory, suppliers and purchasing",
-                  "—",
-                  "Included",
-                  "Per contracted branch",
-                ],
-                [
+                  "Dispensing, billing and receipts",
+                  "Inventory, suppliers and purchasing",
                   "Panels, invoices and receivables",
-                  "—",
-                  "Included",
-                  "Per contracted branch",
-                ],
-                [
                   "Attendance, rosters and leave",
-                  "—",
-                  "Included",
-                  "Per contracted branch",
-                ],
-                [
                   "Payroll workspace and staff payslips",
-                  "—",
-                  "Included",
-                  "Per contracted branch",
-                ],
-                [
                   "Advanced reports and owner financial dashboards",
-                  "—",
-                  "Included",
-                  "Per contracted branch",
-                ],
-                [
-                  "Connected WhatsApp reminders and status",
-                  "—",
-                  "With clinic setup",
-                  "Agreed setup",
-                ],
-                ["Branch allowance", "One", "One", "Three or more"],
-                [
-                  "Doctor allowance",
-                  "Up to two",
-                  "Agreed plan terms",
-                  "Agreed scope",
-                ],
-                [
-                  "Staff allowance",
-                  "Up to eight",
-                  "Routine accounts under fair use",
-                  "Agreed scope",
-                ],
+                ].map((feature) => [feature, "Included", "Included at each branch"]),
+                ["Connected WhatsApp reminders", "With clinic setup", "With branch setup"],
               ].map(([feature, ...values]) => (
                 <tr key={feature} className="border-t border-slate-200">
                   <th scope="row" className="p-4 font-medium">
@@ -364,11 +243,7 @@ export function PricingPlans() {
                   </th>
                   {values.map((value, index) => (
                     <td key={index} className="p-4 leading-6 text-slate-600">
-                      {value === "—" ? (
-                        <span aria-label="Not listed as included">—</span>
-                      ) : (
-                        value
-                      )}
+                      {value}
                     </td>
                   ))}
                 </tr>
@@ -377,9 +252,7 @@ export function PricingPlans() {
           </table>
         </div>
         <p className="mt-3 text-xs text-slate-600">
-          A dash means the capability is not listed as included in that plan.
-          Newer capability entitlements and setup charges are agreed once in
-          your clinic proposal.
+          Confirm connection fees and optional services before activation.
         </p>
       </section>
     </div>

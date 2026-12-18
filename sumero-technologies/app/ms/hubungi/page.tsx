@@ -36,7 +36,7 @@ export default function Page() {
                 pembayaran dan susulan.
               </li>
               <li>
-                Kesesuaian pelan Essential, Professional atau Group mengikut
+                Kesesuaian pelan Professional atau Multi-Branch mengikut
                 keperluan klinik.
               </li>
               <li>

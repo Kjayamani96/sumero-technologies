@@ -39,6 +39,7 @@ for (const path of paths) {
   assert.equal(response.status, 200, path);
   const html = await response.text();
   pages.set(path, html);
+  assert.doesNotMatch(html, /\bEssential\b|RM199\b/, `${path}: retired plan or rate`);
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   assert.ok(title, `${path}: title`);
   assert.ok(!titles.has(title), `${path}: duplicate title`);
@@ -110,9 +111,16 @@ for (const pair of pairs.slice(3)) {
     );
   }
 }
+const pricing = pages.get("/pricing").replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<[^>]*>/g, "");
+for (const text of [
+  "Professional · one branch", "RM129/month or RM1,290/year",
+  "Multi-Branch · two branches", "RM259/month or RM2,590/year",
+  "Founding rates for eligible clinics", "Three branches cost RM428 per month",
+  "Each extra branch costs RM129/month or RM1,290/year",
+]) assert.ok(pricing.includes(text), `Missing pricing detail: ${text}`);
 for (const path of pairs[3]) {
   const html = pages.get(path);
-  for (const price of ["RM2,178", "RM1,880", "RM4,478", "RM3,880"])
+  for (const price of ["RM1,788", "RM1,490", "RM3,588", "RM2,990"])
     assert.ok(html.includes(price), `${path}: correct first-year arithmetic`);
 }
 const missingGuide = await fetch(origin + "/guides/not-a-real-guide");
@@ -151,15 +159,15 @@ for (const path of pairs[0]) {
       `${path}: useful buying content rendered on server`,
     );
   assert.ok(
-    html.includes("RM1,880") && html.includes("RM3,880"),
-    `${path}: annual subscription plus setup totals`,
+    html.includes("RM1,490") && html.includes("RM2,990"),
+    `${path}: annual subscriptions without setup fees`,
   );
   assert.ok(html.includes("<table"), `${path}: semantic plan comparison`);
   const software = nodes.find((x) => x["@type"] === "SoftwareApplication");
   assert.equal(software["@id"], `${site}/products/sumero-healthos#software`);
   assert.deepEqual(
-    software.offers.map((x) => x.price),
-    [149, 299],
+    software.offers.map((x) => [x.name, x.price]),
+    [["Professional", 149], ["Multi-Branch", 299]],
   );
   assert.ok(
     software.offers.every(
@@ -198,6 +206,10 @@ const login = await (
   await fetch(origin + "/login", { headers: { "User-Agent": "Googlebot" } })
 ).text();
 assert.ok(login.includes("noindex"));
+assert.doesNotMatch(login, /<input[^>]+type="password"/);
+for (const html of [login, pages.get("/pricing"), pages.get("/ms/hubungi")]) {
+  assert.ok(html.includes('href="https://app.sumerotech.com/login"'));
+}
 const robots = await (await fetch(origin + "/robots.txt")).text();
 assert.ok(robots.includes("User-Agent: OAI-SearchBot"));
 assert.ok(robots.includes("Disallow: /api/"));

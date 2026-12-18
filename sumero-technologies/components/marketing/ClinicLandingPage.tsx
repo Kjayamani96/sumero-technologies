@@ -14,7 +14,7 @@ import {
   jsonLd,
   type SiteLocale,
 } from "@/lib/seo";
-import { PRICING, formatRm } from "@/lib/pricing";
+import { PRICING, formatRm, publicPlans } from "@/lib/pricing";
 
 export function ClinicLandingPage({ locale }: { locale: SiteLocale }) {
   const c = clinicContent[locale];
@@ -95,9 +95,7 @@ export function ClinicLandingPage({ locale }: { locale: SiteLocale }) {
               </p>
               {locale === "en" && (
                 <p className="mt-4 max-w-2xl leading-7 text-slate-600">
-                  Essential is {formatRm(PRICING.essential.monthly)} and Professional is{" "}
-                  {formatRm(PRICING.professional.monthly)} per clinic per month.
-                  Both plans cover one branch. See{" "}
+                  Professional costs {formatRm(PRICING.professional.monthly)} per month for one branch. Multi-Branch costs {formatRm(PRICING.multiBranch.monthly)} per month for two branches. See{" "}
                   <Link href="#pricing" className="text-blue-700 underline">
                     annual subscription prices
                   </Link>
@@ -138,7 +136,7 @@ export function ClinicLandingPage({ locale }: { locale: SiteLocale }) {
                     See the HealthOS screens
                   </Link>
                 ) : (
-                  <>Essential · {formatRm(PRICING.essential.monthly)} {c.per}</>
+                  <>Professional · {formatRm(PRICING.professional.monthly)} {c.per.professional}</>
                 )}
               </p>
             </div>
@@ -252,7 +250,7 @@ export function ClinicLandingPage({ locale }: { locale: SiteLocale }) {
       <section className="site-section" id="pricing">
         <h2 className="section-title">{c.pricingTitle}</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {(["essential", "professional"] as const).map((plan) => (
+          {publicPlans.map((plan) => (
             <article
               key={plan}
               className="rounded-2xl border border-slate-200 p-7"
@@ -261,7 +259,7 @@ export function ClinicLandingPage({ locale }: { locale: SiteLocale }) {
               <p className="mt-4 text-3xl font-semibold text-blue-700">
                 {formatRm(PRICING[plan].monthly)}
                 <span className="mt-1 block text-sm font-normal text-slate-600">
-                  {c.per}
+                  {c.per[plan]}
                 </span>
               </p>
               <p className="mt-4 text-sm leading-7 text-slate-600">{c[plan]}</p>
@@ -292,21 +290,21 @@ export function ClinicLandingPage({ locale }: { locale: SiteLocale }) {
                   {d.columnFeature}
                 </th>
                 <th scope="col" className="p-4">
-                  Essential
+                  Professional
                 </th>
                 <th scope="col" className="p-4">
-                  Professional
+                  Multi-Branch
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200">
-              {d.comparisonRows.map(([feature, essential, professional]) => (
+              {d.comparisonRows.map(([feature, professional, multiBranch]) => (
                 <tr key={feature}>
                   <th scope="row" className="p-4 font-medium">
                     {feature}
                   </th>
-                  <td className="p-4 text-slate-600">{essential}</td>
                   <td className="p-4 text-slate-600">{professional}</td>
+                  <td className="p-4 text-slate-600">{multiBranch}</td>
                 </tr>
               ))}
             </tbody>

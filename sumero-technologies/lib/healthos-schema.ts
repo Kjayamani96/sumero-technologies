@@ -1,4 +1,4 @@
-import { PRICING } from "./pricing";
+import { PRICING, publicPlans } from "./pricing";
 import { SITE_URL, type SiteLocale } from "./seo";
 import { clinicContent } from "./clinic-content";
 
@@ -15,18 +15,18 @@ export function healthOSSchema(locale: SiteLocale = "en") {
     description: c.intro,
     featureList: c.stages.map(([title]) => title),
     publisher: { "@id": `${SITE_URL}/#organization` },
-    offers: (["essential", "professional"] as const).map((plan) => ({
+    offers: publicPlans.map((plan) => ({
       "@type": "Offer",
       name: PRICING[plan].name,
       price: PRICING[plan].monthly,
       priceCurrency: "MYR",
       url: `${SITE_URL}/pricing`,
-      description: `${c.per}. ${c.priceNote}`,
+      description: `${c.per[plan]}. ${c.priceNote}`,
       priceSpecification: {
         "@type": "UnitPriceSpecification",
         price: PRICING[plan].monthly,
         priceCurrency: "MYR",
-        unitText: c.per,
+        unitText: c.per[plan],
         billingDuration: "P1M",
       },
     })),

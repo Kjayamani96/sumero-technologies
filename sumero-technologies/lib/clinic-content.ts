@@ -53,14 +53,14 @@ export const clinicContent = {
       ],
     ],
     pricingTitle: "Monthly and annual subscription prices",
-    per: "per clinic / month",
+    per: { professional: "per month for one branch", multiBranch: "per month for two branches" },
     annual: "Annual subscription",
-    essential:
-      "One branch, up to two doctors and eight staff accounts. Core registration, EMR, appointments, queue, basic dispensing, billing and receipts.",
     professional:
-      "One branch, routine staff accounts under fair use. Adds advanced inventory, suppliers, purchasing, panel receivables, workforce operations and advanced reporting.",
+      "Registration, EMR, dispensing, inventory, panel receivables, workforce operations and reporting for one branch.",
+    multiBranch:
+      "Professional features at each branch, with two branches included in the base subscription.",
     priceNote:
-      "Prices exclude SST if applicable. Group clinics receive a scoped quotation. Newer feature entitlements, connection costs and optional services are agreed in your clinic proposal; the product overview does not allocate every feature to every plan.",
+      `Each additional branch costs ${formatRm(PRICING.multiBranch.extra.monthly)} per month or ${formatRm(PRICING.multiBranch.extra.annual)} per year. Prices exclude optional services and SST where applicable.`,
     priceLink: "Compare full plans and terms",
     migrationTitle: "Plan your move before changing systems",
     migration:
@@ -81,7 +81,7 @@ export const clinicContent = {
       ],
       [
         "How much does HealthOS cost in Malaysia?",
-        `Essential is ${formatRm(PRICING.essential.monthly)} per clinic per month or ${formatRm(PRICING.essential.annual)} per year. Professional is ${formatRm(PRICING.professional.monthly)} per clinic per month or ${formatRm(PRICING.professional.annual)} per year. Optional services and applicable taxes are separate.`,
+        `Professional costs ${formatRm(PRICING.professional.monthly)} per month or ${formatRm(PRICING.professional.annual)} per year for one branch. Multi-Branch costs ${formatRm(PRICING.multiBranch.monthly)} per month or ${formatRm(PRICING.multiBranch.annual)} per year for two branches. Optional services and applicable taxes are separate.`,
       ],
       [
         "Can I import details from MyKad?",
@@ -97,7 +97,7 @@ export const clinicContent = {
       ],
       [
         "Can HealthOS be used for a clinic group?",
-        "Group clinic arrangements are available subject to agreed scope and setup. Discuss the contracted branches, access, migration and training arrangements rather than assuming that records or stock are shared universally.",
+        `Multi-Branch covers two branches. Each additional branch costs ${formatRm(PRICING.multiBranch.extra.monthly)} per month or ${formatRm(PRICING.multiBranch.extra.annual)} per year. Confirm branch access and migration needs before rollout.`,
       ],
     ],
     faqPriceIndex: 1,
@@ -164,14 +164,14 @@ export const clinicContent = {
     ],
     pricingTitle:
       "Harga langganan bulanan dan tahunan",
-    per: "setiap klinik / bulan",
+    per: { professional: "sebulan untuk satu cawangan", multiBranch: "sebulan untuk dua cawangan" },
     annual: "Langganan tahunan",
-    essential:
-      "Satu cawangan, sehingga dua doktor dan lapan akaun petugas. Pendaftaran, EMR, janji temu, giliran, pendispensan asas, bil dan resit.",
     professional:
-      "Satu cawangan, akaun petugas rutin tertakluk pada penggunaan saksama. Menambah inventori lanjutan, pembekal, pembelian, penghutang panel, operasi tenaga kerja dan laporan lanjutan.",
+      "Pendaftaran, EMR, pendispensan, inventori, penghutang panel, pengurusan petugas dan laporan untuk satu cawangan.",
+    multiBranch:
+      "Fungsi Professional di setiap cawangan. Langganan asas meliputi dua cawangan.",
     priceNote:
-      "Harga tidak termasuk SST jika berkenaan. Kumpulan klinik menerima sebut harga mengikut skop. Kelayakan fungsi baharu, kos sambungan dan perkhidmatan pilihan dipersetujui dalam cadangan untuk klinik anda; tidak semua fungsi diberikan kepada setiap pelan.",
+      `Setiap cawangan tambahan berharga ${formatRm(PRICING.multiBranch.extra.monthly)} sebulan atau ${formatRm(PRICING.multiBranch.extra.annual)} setahun. Harga tidak termasuk perkhidmatan pilihan dan SST jika berkenaan.`,
     priceLink: "Bandingkan pelan dan terma penuh (English)",
     migrationTitle: "Rancang perpindahan sebelum menukar sistem",
     migration:
@@ -192,7 +192,7 @@ export const clinicContent = {
       ],
       [
         "Berapakah harga HealthOS di Malaysia?",
-        `Essential berharga ${formatRm(PRICING.essential.monthly)} setiap klinik sebulan atau ${formatRm(PRICING.essential.annual)} setahun. Professional berharga ${formatRm(PRICING.professional.monthly)} setiap klinik sebulan atau ${formatRm(PRICING.professional.annual)} setahun. Perkhidmatan pilihan dan cukai yang berkenaan adalah berasingan.`,
+        `Professional berharga ${formatRm(PRICING.professional.monthly)} sebulan atau ${formatRm(PRICING.professional.annual)} setahun untuk satu cawangan. Multi-Branch berharga ${formatRm(PRICING.multiBranch.monthly)} sebulan atau ${formatRm(PRICING.multiBranch.annual)} setahun untuk dua cawangan. Perkhidmatan pilihan dan cukai yang berkenaan adalah berasingan.`,
       ],
       [
         "Bolehkah maklumat MyKad diimport?",
@@ -208,7 +208,7 @@ export const clinicContent = {
       ],
       [
         "Bolehkah HealthOS digunakan oleh kumpulan klinik?",
-        "Aturan kumpulan klinik tersedia tertakluk pada skop dan persediaan yang dipersetujui. Bincangkan cawangan yang diliputi, akses, migrasi dan latihan; jangan menganggap rekod atau stok dikongsi secara menyeluruh.",
+        `Multi-Branch meliputi dua cawangan. Setiap cawangan tambahan berharga ${formatRm(PRICING.multiBranch.extra.monthly)} sebulan atau ${formatRm(PRICING.multiBranch.extra.annual)} setahun. Sahkan akses cawangan dan keperluan migrasi sebelum pelaksanaan.`,
       ],
     ],
     faqPriceIndex: 1,

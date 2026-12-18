@@ -8,10 +8,9 @@ import {
   IconShield,
   IconUsers,
 } from "@/components/marketing/MarketingIcons";
-import { LoginForm } from "@/components/marketing/LoginForm";
 import { CompanyLink } from "@/components/marketing/CompanyLink";
 import { COMPANY_SITE_URL } from "@/lib/company";
-import { HEALTHOS_WORKSPACE_ORIGIN } from "@/lib/workspace";
+import { HEALTHOS_LOGIN_URL, HEALTHOS_WORKSPACE_ORIGIN } from "@/lib/workspace";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -147,7 +146,12 @@ export default function LoginPage() {
             </p>
 
             <div className="mt-10 rounded-2xl border border-zinc-200 bg-white p-8 shadow-xl shadow-zinc-900/5">
-              <LoginForm />
+              <a
+                href={HEALTHOS_LOGIN_URL}
+                className="block rounded-xl bg-sky-700 px-4 py-3.5 text-center text-sm font-semibold text-white hover:bg-sky-800"
+              >
+                Sign in at app.sumerotech.com
+              </a>
             </div>
 
             <div className="mt-10 border-t border-zinc-200 pt-8">

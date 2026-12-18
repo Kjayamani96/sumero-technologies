@@ -56,8 +56,7 @@ export default function ContactPage() {
                 .
               </li>
               <li>
-                A practical discussion on whether Essential, Professional or
-                Group suits your clinic. Trial and founding-clinic availability
+                A practical discussion on whether Professional or Multi-Branch suits your clinic. Trial and founding-clinic availability
                 and terms are confirmed with our team.
               </li>
               <li>

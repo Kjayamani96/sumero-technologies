@@ -287,7 +287,7 @@ export default function HomePage() {
                 </Link>
               </div>
               <p className="mt-5 text-sm text-slate-500">
-                Plans start at {formatRm(PRICING.essential.monthly)}/month.
+                Plans start at {formatRm(PRICING.professional.monthly)}/month.
               </p>
             </div>
             <div className="relative min-h-[320px] overflow-hidden border-t border-slate-200 bg-[#f3f6fa] p-6 lg:border-l lg:border-t-0 lg:p-10">

@@ -1,31 +1,32 @@
 // Offline contract checks: never sends email or reads real credentials.
-const fs = require("fs");
-const vm = require("vm");
-const ts = require("typescript");
-const assert = require("node:assert/strict");
-function compile(path, requires, env = {}) {
-  const source = ts.transpileModule(fs.readFileSync(path, "utf8"), {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2022,
-    },
-  }).outputText;
-  const module = { exports: {} };
-  vm.runInNewContext(source, {
-    module,
-    exports: module.exports,
-    require: (key) => {
-      if (!(key in requires)) throw new Error(key);
-      return requires[key];
-    },
-    process: { env },
-    Response,
-    Request,
-    console,
-  });
-  return module.exports;
-}
 (async () => {
+  const fs = await import("node:fs");
+  const vm = await import("node:vm");
+  const { default: ts } = await import("typescript");
+  const { default: assert } = await import("node:assert/strict");
+
+  function compile(path, requires, env = {}) {
+    const source = ts.transpileModule(fs.readFileSync(path, "utf8"), {
+      compilerOptions: {
+        module: ts.ModuleKind.CommonJS,
+        target: ts.ScriptTarget.ES2022,
+      },
+    }).outputText;
+    const compiled = { exports: {} };
+    vm.runInNewContext(source, {
+      module: compiled,
+      exports: compiled.exports,
+      require: (key) => {
+        if (!(key in requires)) throw new Error(key);
+        return requires[key];
+      },
+      process: { env },
+      Response,
+      Request,
+      console,
+    });
+    return compiled.exports;
+  }
   const shared = compile("lib/contact.ts", {});
   let mode = "success",
     sends = 0;

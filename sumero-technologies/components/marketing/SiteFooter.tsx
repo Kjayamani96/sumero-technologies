@@ -1,3 +1,4 @@
+import { HEALTHOS_LOGIN_URL } from "@/lib/workspace";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -29,6 +30,7 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
               Sistem pengurusan klinik
             </Link>
             <Link href="/ms/hubungi">Tempah demo</Link>
+            <a href={HEALTHOS_LOGIN_URL}>Log masuk pengguna sedia ada</a>
             <Link href="/ms/panduan">Panduan klinik</Link>
             <Link href="/pricing" hrefLang="en-MY">
               Harga penuh (English)
@@ -146,9 +148,9 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="transition hover:text-white">
-                  Staff sign in
-                </Link>
+                <a href={HEALTHOS_LOGIN_URL} className="transition hover:text-white">
+                  Existing user sign-in
+                </a>
               </li>
             </ul>
           </div>

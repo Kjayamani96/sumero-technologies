@@ -191,8 +191,7 @@ export function SumeroHealthOSContent() {
             medicines, print labels and collect payments.
           </p>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">
-            Essential starts at {formatRm(PRICING.essential.monthly)} per clinic per month;
-            Professional is {formatRm(PRICING.professional.monthly)}. Optional services are priced separately. Read the clinic software guide in{" "}
+            Professional costs {formatRm(PRICING.professional.monthly)} per month for one branch. Multi-Branch costs {formatRm(PRICING.multiBranch.monthly)} per month for two branches. Optional services are priced separately. Read the clinic software guide in{" "}
             <Link className="text-blue-700 underline" href="/clinic-management-system-malaysia">English</Link>{" "}
             or <Link className="text-blue-700 underline" href="/ms/sistem-pengurusan-klinik" hrefLang="ms-MY" lang="ms">Bahasa Malaysia</Link>.
           </p>
@@ -250,7 +249,7 @@ export function SumeroHealthOSContent() {
           <p className="mt-2 max-w-3xl leading-7 text-slate-600">
             Professional includes panel companies, invoices and receivables at{" "}
             {formatRm(PRICING.professional.monthly)} per clinic per month.
-            Group plans include Professional capabilities for each contracted branch.
+            Multi-Branch includes Professional capabilities for each contracted branch.
           </p>
           <p className="mt-3 max-w-3xl leading-7 text-slate-600">
             Before checkout, set up the direct company panel and link it in the
@@ -261,8 +260,7 @@ export function SumeroHealthOSContent() {
           </p>
         </div>
         <p className="mt-8 max-w-3xl leading-7 text-slate-600">
-          For a single branch with up to two doctors and eight staff accounts,
-          Essential starts at {formatRm(PRICING.essential.monthly)} per clinic
+          For one branch, Professional costs {formatRm(PRICING.professional.monthly)}
           per month.{" "}
           <Link href="/pricing" className="font-semibold text-blue-700 underline">
             Compare pricing and included features

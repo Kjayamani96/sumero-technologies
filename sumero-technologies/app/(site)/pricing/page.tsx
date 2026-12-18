@@ -1,3 +1,4 @@
+import { HEALTHOS_LOGIN_URL } from "@/lib/workspace";
 import { jsonLd, pageMetadata } from "@/lib/seo";
 import { healthOSSchema } from "@/lib/healthos-schema";
 import { GUIDE_PATHS } from "@/lib/guide-paths";
@@ -9,12 +10,12 @@ import {
 } from "@/components/marketing/PricingPlans";
 import { PricingViewTracker } from "@/components/marketing/PricingViewTracker";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
-import { PRICING, formatRm } from "@/lib/pricing";
+import { PRICING, formatRm, publicPlans } from "@/lib/pricing";
 
 export const metadata: Metadata = pageMetadata({
   title: "Clinic Software Pricing Malaysia | SUMERO HealthOS",
   description:
-    "SUMERO HealthOS Essential costs RM149 and Professional costs RM299 per clinic per month. Compare annual billing, optional services and plan features.",
+    `HealthOS Professional costs ${formatRm(PRICING.professional.monthly)}/month for one branch. Multi-Branch costs ${formatRm(PRICING.multiBranch.monthly)}/month for two. Compare annual and Founding rates.`,
   path: "/pricing",
 });
 
@@ -62,13 +63,10 @@ export default function PricingPage() {
               HealthOS pricing for Malaysian clinics
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg">
-              Essential costs {formatRm(PRICING.essential.monthly)} and
-              Professional costs {formatRm(PRICING.professional.monthly)} per
-              clinic per month.
+              Choose Professional for one branch or Multi-Branch for two or more.
             </p>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-600">
-              Both plans cover one branch. Group pricing is quoted based on
-              your branch count and rollout. See the{" "}
+              See the{" "}
               <Link href={GUIDE_PATHS.costs.en} className="text-blue-700 underline">
                 first-year cost comparison
               </Link>{" "}
@@ -78,6 +76,12 @@ export default function PricingPage() {
 
           <div className="mt-14">
             <PricingPlans />
+            <p className="mt-8 text-center text-sm text-zinc-600">
+              Already have a HealthOS account?{" "}
+              <a className="font-semibold text-blue-700 underline" href={HEALTHOS_LOGIN_URL}>
+                Sign in to your workspace
+              </a>
+            </p>
           </div>
         </div>
       </section>
@@ -86,49 +90,31 @@ export default function PricingPage() {
       <section className="border-b border-zinc-200 bg-zinc-900 text-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-sky-400">
-            Founding clinic programme · availability to confirm
+            Founding clinic programme
           </p>
-          <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            Discuss the founding-clinic programme
+          <h2 className="mt-3 text-3xl font-semibold text-white">
+            Founding rates for eligible clinics
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
-            Work directly with the Sumero team to test HealthOS against your
-            clinic&apos;s actual workflow, train your staff and review the
-            results before a wider rollout.
+          <p className="mt-4 max-w-2xl leading-7 text-zinc-300">
+            SUMERO confirms eligibility and availability before these rates apply.
+            Standard prices apply to clinics outside the programme.
           </p>
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2">
-            {[
-              "Maximum five clinics",
-              "45-day guided pilot",
-              `Professional plan at ${formatRm(PRICING.founding.monthly)}/month for the first ${PRICING.founding.months} paid months`,
-              "Guided configuration and remote training",
-              "Weekly feedback during the pilot",
-              "Permission to request a testimonial or case study after a successful rollout",
-            ].map((item) => (
-              <li key={item} className="flex gap-3 text-sm text-zinc-200">
-                <span
-                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"
-                  aria-hidden
-                />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8 space-y-2 text-sm text-zinc-400">
-            <p>
-              Existing programme terms are shown for reference. Current
-              availability, the five-clinic cap and the 45-day guided pilot
-              require confirmation with SUMERO. Ask our team about available
-              places and trial arrangements. Participation is subject to
-              application and fit.
-            </p>
-            <p>Clinics are not required to provide a testimonial.</p>
-            <p>Custom development is not included.</p>
-            <p>
-              Provider usage fees, messaging fees and third-party fees are
-              separate where applicable.
-            </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {publicPlans.map((plan) => {
+              const { name, founding } = PRICING[plan];
+              return (
+                <div key={plan} className="rounded-2xl border border-white/20 p-5">
+                  <h3 className="font-semibold text-white">{name} · {plan === "professional" ? "one branch" : "two branches"}</h3>
+                  <p className="mt-2 text-zinc-200">
+                    {formatRm(founding.monthly)}/month or {formatRm(founding.annual)}/year
+                  </p>
+                </div>
+              );
+            })}
           </div>
+          <p className="mt-5 text-sm text-zinc-300">
+            Each extra branch costs {formatRm(PRICING.multiBranch.extra.monthly)}/month or {formatRm(PRICING.multiBranch.extra.annual)}/year.
+          </p>
           <FoundingClinicCta />
         </div>
       </section>
@@ -232,7 +218,7 @@ export default function PricingPage() {
             ))}
           </div>
           <p className="mt-6 text-sm leading-7 text-slate-600">
-            Group clinic arrangements follow the agreed branch scope. A general
+            A general
             ledger and AI clinical assistance are not standard plan features.
           </p>
 

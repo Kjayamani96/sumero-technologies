@@ -1,25 +1,18 @@
 /** Shared HealthOS public pricing — keep figures consistent site-wide. */
 
 export const PRICING = {
-  essential: {
-    id: "essential",
-    name: "Essential",
+  professional: {
+    name: "Professional",
     monthly: 149,
     annual: 1490,
-    currency: "MYR",
-    per: "clinic",
+    founding: { monthly: 129, annual: 1290 },
   },
-  professional: {
-    id: "professional",
-    name: "Professional",
+  multiBranch: {
+    name: "Multi-Branch",
     monthly: 299,
     annual: 2990,
-    currency: "MYR",
-    per: "clinic",
-  },
-  founding: {
-    monthly: 199,
-    months: 12,
+    founding: { monthly: 259, annual: 2590 },
+    extra: { monthly: 129, annual: 1290 },
   },
   onboarding: {
     migrationFrom: 750,
@@ -34,29 +27,12 @@ export function formatRm(amount: number): string {
   return `RM${amount.toLocaleString("en-MY")}`;
 }
 
-export function contactPlanHref(
-  plan: "essential" | "professional" | "group" | "founding-clinic" | "not-sure",
-): string {
-  const map = {
-    essential: "Essential",
-    professional: "Professional",
-    group: "Group",
-    "founding-clinic": "Founding Clinic Programme",
-    "not-sure": "Not sure",
-  } as const;
-  const interest =
-    plan === "founding-clinic"
-      ? "founding-clinic"
-      : plan === "essential"
-        ? "essential"
-        : plan === "professional"
-          ? "professional"
-          : plan === "group"
-            ? "group"
-            : "not-sure";
+export const publicPlans = ["professional", "multiBranch"] as const;
+
+export function contactPlanHref(plan: (typeof publicPlans)[number] | "founding-clinic") {
   const params = new URLSearchParams({
-    plan: map[plan],
-    interest,
+    plan: plan === "founding-clinic" ? "Founding Clinic Programme" : PRICING[plan].name,
+    interest: plan === "multiBranch" ? "multi-branch" : plan,
   });
   return `/contact?${params.toString()}`;
 }

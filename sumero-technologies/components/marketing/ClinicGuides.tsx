@@ -10,7 +10,7 @@ import {
   jsonLd,
   type SiteLocale,
 } from "@/lib/seo";
-import { PRICING, formatRm } from "@/lib/pricing";
+import { PRICING, formatRm, publicPlans } from "@/lib/pricing";
 
 const ids = Object.keys(GUIDE_PATHS) as GuideId[];
 const labels = {
@@ -30,7 +30,7 @@ const labels = {
     contact: "Book a demo",
     costs: "HealthOS first-year subscription cost",
     costNote:
-      "One clinic, twelve months. Excludes migration, equipment, optional services and SST if applicable. Group clinics receive a scoped quotation.",
+      "Professional covers one branch and Multi-Branch covers two. Excludes migration, equipment, optional services and SST if applicable.",
     plan: "Plan",
     monthly: "12 monthly payments",
     annual: "Annual subscription",
@@ -56,7 +56,7 @@ const labels = {
     contact: "Tempah demo",
     costs: "Kos langganan HealthOS pada tahun pertama",
     costNote:
-      "Satu klinik, dua belas bulan. Tidak termasuk migrasi, peralatan, perkhidmatan pilihan dan SST jika berkenaan. Kumpulan klinik menerima sebut harga mengikut skop.",
+      "Professional meliputi satu cawangan dan Multi-Branch meliputi dua cawangan. Tidak termasuk migrasi, peralatan, perkhidmatan pilihan dan SST jika berkenaan.",
     plan: "Pelan",
     monthly: "12 bayaran bulanan",
     annual: "Langganan tahunan",
@@ -320,7 +320,7 @@ export function ClinicGuide({
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-200">
-                        {(["essential", "professional"] as const).map(
+                        {publicPlans.map(
                           (plan) => (
                             <tr key={plan}>
                               <th scope="row" className="p-4">

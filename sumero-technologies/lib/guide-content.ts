@@ -15,13 +15,13 @@ export const guideContent: Record<SiteLocale, Record<GuideId, Guide>> = {
         "Clinic software costs in Malaysia: subscription, setup and migration",
       description:
         "Calculate HealthOS subscription costs in Malaysia, and check migration, MyKad readers, training and optional connection charges before choosing a plan.",
-      answer: `SUMERO HealthOS Essential is ${formatRm(PRICING.essential.monthly)} per clinic per month or ${formatRm(PRICING.essential.annual)} per year. Professional is ${formatRm(PRICING.professional.monthly)} per month or ${formatRm(PRICING.professional.annual)} per year. Budget for migration and optional services separately. These are SUMERO's published prices, not a market-wide price survey.`,
+      answer: `SUMERO HealthOS Professional costs ${formatRm(PRICING.professional.monthly)} per month or ${formatRm(PRICING.professional.annual)} per year for one branch. Multi-Branch costs ${formatRm(PRICING.multiBranch.monthly)} per month or ${formatRm(PRICING.multiBranch.annual)} per year for two branches. Migration and optional services are separate.`,
       sections: [
         {
           heading: "Compare monthly and annual subscriptions",
           paragraphs: [
             "Compare twelve monthly payments with one annual payment. The table below uses the published HealthOS prices and assumes one clinic for a full year.",
-            "Essential covers one branch, up to two doctors and eight staff accounts. Professional covers one branch with routine staff accounts under fair use, and adds advanced inventory, suppliers, purchasing, panel receivables, workforce operations and advanced reporting.",
+            `Each additional branch costs ${formatRm(PRICING.multiBranch.extra.monthly)} per month or ${formatRm(PRICING.multiBranch.extra.annual)} per year.`,
           ],
         },
         {
@@ -141,13 +141,13 @@ export const guideContent: Record<SiteLocale, Record<GuideId, Guide>> = {
       title: "Kos sistem pengurusan klinik: langganan, persediaan dan migrasi",
       description:
         "Kira kos langganan HealthOS di Malaysia serta semak migrasi, pembaca MyKad, latihan dan caj sambungan pilihan sebelum memilih pelan.",
-      answer: `SUMERO HealthOS Essential berharga ${formatRm(PRICING.essential.monthly)} setiap klinik sebulan atau ${formatRm(PRICING.essential.annual)} setahun. Professional berharga ${formatRm(PRICING.professional.monthly)} sebulan atau ${formatRm(PRICING.professional.annual)} setahun. Bajet migrasi dan perkhidmatan pilihan adalah berasingan. Ini ialah harga SUMERO yang diterbitkan, bukan tinjauan harga seluruh pasaran.`,
+      answer: `SUMERO HealthOS Professional berharga ${formatRm(PRICING.professional.monthly)} sebulan atau ${formatRm(PRICING.professional.annual)} setahun untuk satu cawangan. Multi-Branch berharga ${formatRm(PRICING.multiBranch.monthly)} sebulan atau ${formatRm(PRICING.multiBranch.annual)} setahun untuk dua cawangan. Kos migrasi dan perkhidmatan pilihan adalah berasingan.`,
       sections: [
         {
           heading: "Bandingkan langganan bulanan dan tahunan",
           paragraphs: [
             "Bandingkan dua belas bayaran bulanan dengan satu bayaran tahunan. Jadual di bawah menggunakan harga HealthOS yang diterbitkan untuk satu klinik sepanjang tahun.",
-            "Essential meliputi satu cawangan, sehingga dua doktor dan lapan akaun petugas. Professional meliputi satu cawangan dengan akaun petugas rutin tertakluk pada penggunaan saksama, serta inventori lanjutan, pembekal, pembelian, penghutang panel, operasi tenaga kerja dan laporan lanjutan.",
+            `Setiap cawangan tambahan berharga ${formatRm(PRICING.multiBranch.extra.monthly)} sebulan atau ${formatRm(PRICING.multiBranch.extra.annual)} setahun.`,
           ],
         },
         {
