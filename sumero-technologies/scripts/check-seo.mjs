@@ -41,7 +41,10 @@ for (const path of paths) {
   assert.equal(response.status, 200, path);
   const html = await response.text();
   pages.set(path, html);
-  assert.doesNotMatch(html, /\bEssential\b|RM199\b/, `${path}: retired plan or rate`);
+  assert.doesNotMatch(html, /\bEssential\b/, `${path}: retired plan`);
+  if (path !== "/products/sumero-bizos") {
+    assert.doesNotMatch(html, /RM199\b/, `${path}: retired HealthOS rate`);
+  }
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   assert.ok(title, `${path}: title`);
   assert.ok(!titles.has(title), `${path}: duplicate title`);
@@ -222,6 +225,18 @@ for (const path of ["/", "/products"]) {
 }
 for (const action of ["demo", "pricing"])
   assert.ok(pages.get("/").includes(`data-home-action="${action}"`));
+const bizos = pages.get("/products/sumero-bizos").split("<main")[1].split("</main>")[0];
+for (const [name, month, year] of [
+  ["Starter", "RM49", "RM490"],
+  ["Business", "RM99", "RM990"],
+  ["Pro", "RM199", "RM1,990"],
+]) {
+  const card = bizos.split("<article").find((part) => part.includes(`>${name}</h3>`))?.split("</article>")[0];
+  assert.ok(card?.includes(`>${month}</strong>`) && card.includes(`${year} / year`), name);
+}
+for (const text of ["proposed prices", "14-day free trial", "fictional records only", "No card required", "No automatic charges", 'href="https://bizos.sumerotech.com/plans#pricing"', 'href="/contact?topic=bizos"'])
+  assert.ok(bizos.includes(text), text);
+
 const profiles = [
   "https://www.instagram.com/sumerotech/",
   "https://www.linkedin.com/company/sumero-technologies/",
