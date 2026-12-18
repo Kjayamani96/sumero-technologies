@@ -52,7 +52,7 @@ const labels = {
     related: "Terokai seterusnya",
     demo: "Bincangkan keperluan klinik anda",
     home: "Utama",
-    plans: "Bandingkan pelan penuh (English)",
+    plans: "Bandingkan pelan penuh",
     contact: "Tempah demo",
     costs: "Kos langganan HealthOS pada tahun pertama",
     costNote:
@@ -346,8 +346,7 @@ export function ClinicGuide({
                   </p>
                   <Link
                     className="mt-4 inline-block font-semibold text-blue-700 underline"
-                    href="/pricing"
-                    hrefLang="en-MY"
+                    href={locale==="ms"?"/ms/harga":"/pricing"}
                   >
                     {c.plans}
                   </Link>

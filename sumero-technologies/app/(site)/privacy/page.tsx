@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { PAGE_PAIRS, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/privacy" },
+export const metadata = pageMetadata({
+  path: "/privacy", alternates: PAGE_PAIRS.privacy,
   title: "Privacy Policy",
   description:
     "How Sumero Technologies handles personal data collected through the public website and company, HealthOS and BizOS enquiries.",
-};
+});
 
 export default function PrivacyPage() {
   return (
@@ -54,7 +54,7 @@ export default function PrivacyPage() {
             <p className="mt-3">
               We use Vercel Web Analytics to measure page views, estimated visitor counts,
               referral sources and device types. We remove query strings and fragments
-              from tracked page URLs. We count plan selections, demo clicks
+              from tracked page URLs. We count plan selections, BizOS trial link clicks, demo clicks
               and successful enquiries in analytics and hosting logs to improve the site.
               These events use fixed labels and exclude form answers, account
               identifiers and URL parameters. We use no analytics cookies.

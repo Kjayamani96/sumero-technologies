@@ -70,7 +70,7 @@ export function ClinicLandingPage({ locale }: { locale: SiteLocale }) {
             aria-label={locale === "ms" ? "Jejak navigasi" : "Breadcrumb"}
             className="mb-8 text-sm text-slate-600"
           >
-            <Link href="/" className="underline">
+            <Link href={locale==="ms"?"/ms":"/"} className="underline">
               {c.home}
             </Link>
             <span aria-hidden="true"> / </span>
@@ -206,8 +206,7 @@ export function ClinicLandingPage({ locale }: { locale: SiteLocale }) {
           ))}
         </div>
         <Link
-          href="/products/sumero-healthos"
-          hrefLang="en-MY"
+          href={locale==="ms"?"/ms/produk/sumero-healthos":"/products/sumero-healthos"}
           className="mt-6 inline-block font-semibold text-blue-700 underline"
         >
           {c.more}
@@ -314,8 +313,7 @@ export function ClinicLandingPage({ locale }: { locale: SiteLocale }) {
           {d.comparisonNote}
         </p>
         <Link
-          href="/pricing"
-          hrefLang="en-MY"
+          href={locale==="ms"?"/ms/harga":"/pricing"}
           className="mt-4 inline-block font-semibold text-blue-700 underline"
         >
           {c.priceLink}
@@ -334,8 +332,7 @@ export function ClinicLandingPage({ locale }: { locale: SiteLocale }) {
             <h2 className="section-title">{c.securityTitle}</h2>
             <p className="mt-5 leading-8 text-slate-600">{c.security}</p>
             <Link
-              href="/security"
-              hrefLang="en-MY"
+              href={locale==="ms"?"/ms/keselamatan":"/security"}
               className="mt-4 inline-block font-semibold text-blue-700 underline"
             >
               {c.securityLink}

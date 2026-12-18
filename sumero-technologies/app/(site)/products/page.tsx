@@ -1,11 +1,11 @@
-import { pageMetadata } from "@/lib/seo";
+import { PAGE_PAIRS, pageMetadata } from "@/lib/seo";
 import { CompanyProducts } from "@/components/marketing/CompanyProducts";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 export const metadata = pageMetadata({
   title: "HealthOS and BizOS | Sumero Technologies Products",
   description:
     "Compare Sumero HealthOS for private clinics and BizOS for businesses managing customers, quotations, invoices and payments in Malaysia.",
-  path: "/products",
+  path: "/products", alternates: PAGE_PAIRS.products,
 });
 export default function ProductsPage() {
   return (

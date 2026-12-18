@@ -1,218 +1,148 @@
-import { HEALTHOS_LOGIN_URL } from "@/lib/workspace";
+import { HEALTHOS_LOGIN_URL, BIZOS_LOGIN_URL } from "@/lib/workspace";
+import { PAGE_PAIRS, CONTACT_PAGES, CLINIC_PAGES, HOME_PAGES } from "@/lib/seo";
+import { business } from "@/lib/company";
+import { CONTACT_EMAIL } from "@/lib/contact";
+import { GUIDE_HUBS } from "@/lib/guide-paths";
 import Image from "next/image";
 import Link from "next/link";
 
 export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
-  if (locale === "ms")
-    return (
-      <footer className="bg-[#0b1026] text-white">
-        <div className="site-section">
-          <Image
-            src="/brand/sumero-technologies-white.png"
-            alt="SUMERO Technologies"
-            sizes="210px" width={2172}
-            height={724}
-            className="h-auto w-52"
-          />
-          <p className="mt-5 text-sm font-semibold text-white">
-            Nama perniagaan sah: SUMERO TECHNOLOGIES
+  const ms = locale === "ms";
+  const groups = [
+    [
+      ms ? "Produk" : "Products",
+      [
+        ["HealthOS", PAGE_PAIRS.healthos[locale]],
+        [
+          ms ? "Harga HealthOS" : "HealthOS pricing",
+          PAGE_PAIRS.pricing[locale],
+        ],
+        ["BizOS", PAGE_PAIRS.bizos[locale]],
+        [
+          ms ? "Harga BizOS" : "BizOS pricing",
+          PAGE_PAIRS.bizos[locale] + "#pricing",
+        ],
+        [ms ? "Semua produk" : "All products", PAGE_PAIRS.products[locale]],
+        [
+          ms ? "Untuk klinik di Malaysia" : "For Malaysian clinics",
+          CLINIC_PAGES[locale],
+        ],
+        [ms ? "Panduan klinik" : "Clinic guides", GUIDE_HUBS[locale]],
+      ],
+    ],
+    [
+      ms ? "Syarikat" : "Company",
+      [
+        [ms ? "Tentang kami" : "About us", PAGE_PAIRS.about[locale]],
+        [
+          ms ? "Cara kami bekerja" : "Technology",
+          ms ? "/ms#about" : "/#technology",
+        ],
+        [
+          ms ? "Hubungi kami" : "Contact us",
+          CONTACT_PAGES[locale] + "?topic=general",
+        ],
+        [
+          ms ? "Tempah demo HealthOS" : "Book a HealthOS demo",
+          CONTACT_PAGES[locale],
+        ],
+        [ms ? "Log masuk HealthOS" : "HealthOS sign-in", HEALTHOS_LOGIN_URL],
+        [ms ? "Log masuk BizOS" : "BizOS sign-in", BIZOS_LOGIN_URL],
+      ],
+    ],
+    [
+      ms ? "Keselamatan dan dasar" : "Trust & legal",
+      [
+        [
+          ms ? "Keselamatan HealthOS" : "HealthOS security",
+          PAGE_PAIRS.security[locale],
+        ],
+        [ms ? "Terma penggunaan" : "Terms of use", PAGE_PAIRS.terms[locale]],
+        [ms ? "Dasar privasi" : "Privacy policy", PAGE_PAIRS.privacy[locale]],
+        [
+          ms ? "Pemadaman data" : "Data deletion",
+          PAGE_PAIRS.datadeletion[locale],
+        ],
+      ],
+    ],
+  ] as const;
+  return (
+    <footer className="bg-[#0b1026] text-white">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+        <div className="grid gap-10 text-sm sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="space-y-4">
+            <Link href={HOME_PAGES[locale]}>
+              <Image
+                src="/brand/sumero-technologies-white.png"
+                alt="Sumero Technologies"
+                sizes="210px"
+                width={2172}
+                height={724}
+                className="mb-4 h-auto w-[210px]"
+              />
+            </Link>
+            <p className="font-semibold">
+              SUMERO TECHNOLOGIES
+              <br />
+              SSM {business.registration}
+            </p>
+            <address className="not-italic leading-6 text-slate-300">
+              {business.street},<br />
+              {business.postcode} {business.city}, {business.state}, Malaysia
+            </address>
+            <div className="space-y-2 text-cyan-200 [&_a]:block [&_a:hover]:underline">
+              <a href={"tel:" + business.phone}>{business.phoneDisplay}</a>
+              <a href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
+            </div>
+          </div>
+          {groups.map(([label, links]) => (
+            <nav key={label} aria-label={label}>
+              <p className="mb-4 font-heading text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                {label}
+              </p>
+              <ul className="space-y-3 text-slate-300">
+                {links.map(([name, href]) => (
+                  <li key={name}>
+                    {href.startsWith("https:") ? (
+                      <a
+                        className="font-semibold text-white hover:underline"
+                        href={href}
+                      >
+                        {name} ↗
+                      </a>
+                    ) : (
+                      <Link
+                        href={href}
+                        className="hover:text-white hover:underline"
+                      >
+                        {name}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-6 text-sm text-slate-300">
+          <p>
+            © {new Date().getFullYear()} Sumero Technologies.{" "}
+            {ms ? "Hak cipta terpelihara." : "All rights reserved."}
           </p>
-          <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300">
-            Sumero Technologies membangunkan HealthOS untuk klinik swasta dan BizOS untuk perniagaan kecil di Malaysia.
-          </p>
-          <nav
-            aria-label="Pautan pengaki"
-            className="mt-7 flex flex-wrap gap-5 text-sm"
-          >
-            <Link href="/ms/sistem-pengurusan-klinik">
-              Sistem pengurusan klinik
-            </Link>
-            <Link href="/ms">Sumero Technologies</Link><Link href="/products/sumero-bizos">BizOS (EN)</Link><Link href="/ms/hubungi?topic=general">Hubungi kami</Link><Link href="/ms/hubungi">Tempah demo</Link>
-            <a href={HEALTHOS_LOGIN_URL}>Log masuk pengguna sedia ada</a>
-            <Link href="/ms/panduan">Panduan klinik</Link>
-            <Link href="/pricing" hrefLang="en-MY">
-              Harga penuh (English)
-            </Link>
-            <Link href="/privacy" hrefLang="en-MY">
-              Privasi (English)
-            </Link>
-            <Link href="/terms" hrefLang="en-MY">
-              Terma (English)
-            </Link>
-          </nav>
-          <a
-            href="mailto:hello@sumerotech.com"
-            className="mt-7 inline-block text-sm text-cyan-200"
-          >
-            hello@sumerotech.com
-          </a>
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-cyan-200">
-            <a href="https://www.instagram.com/sumerotech/" className="hover:underline">
+          <div className="flex flex-wrap gap-5 text-cyan-200">
+            <a
+              href="https://www.instagram.com/sumerotech/"
+              className="hover:underline"
+            >
               Instagram · @sumerotech
             </a>
-            <a href="https://www.linkedin.com/company/sumero-technologies/" className="hover:underline">
+            <a
+              href="https://www.linkedin.com/company/sumero-technologies/"
+              className="hover:underline"
+            >
               LinkedIn
             </a>
           </div>
-          <p className="mt-7 text-xs text-slate-400">
-            © {new Date().getFullYear()} SUMERO TECHNOLOGIES. Hak cipta
-            terpelihara.
-          </p>
-        </div>
-      </footer>
-    );
-
-  return (
-    <footer className="bg-[#0b1026] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          <div className="max-w-sm space-y-5 lg:col-span-1">
-            <Image
-              src="/brand/sumero-technologies-white.png"
-              alt="SUMERO Technologies"
-              sizes="210px" width={2172}
-              height={724}
-              className="h-auto w-[210px]"
-            />
-            <p className="text-sm font-semibold text-white">
-              Legal business name: SUMERO TECHNOLOGIES
-            </p>
-            <p className="text-sm leading-relaxed text-slate-300">
-              We design and build practical technology products that simplify
-              complex operations and connect the way teams work.
-            </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-cyan-200">
-              <a href="https://www.instagram.com/sumerotech/" className="hover:underline">
-                Instagram · @sumerotech
-              </a>
-              <a href="https://www.linkedin.com/company/sumero-technologies/" className="hover:underline">
-                LinkedIn
-              </a>
-            </div>
-          </div>
-          <div className="space-y-4 text-sm">
-            <p className="font-heading text-xs font-semibold uppercase tracking-wider text-cyan-300">
-              Products
-            </p>
-            <ul className="space-y-2.5 text-slate-300">
-              <li>
-                <Link href="/guides" className="transition hover:text-white">
-                  Clinic guides
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/products/sumero-healthos"
-                  className="transition hover:text-white"
-                >
-                  HealthOS
-                </Link>
-              </li>
-              <li>
-                <Link href="/products/sumero-bizos" className="transition hover:text-white">BizOS</Link>
-              </li>
-              <li>
-                <Link
-                  href="/clinic-management-system-malaysia"
-                  className="transition hover:text-white"
-                >
-                  For Malaysian clinics
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/ms/sistem-pengurusan-klinik"
-                  hrefLang="ms-MY"
-                  lang="ms"
-                  className="transition hover:text-white"
-                >
-                  Bahasa Malaysia
-                </Link>
-              </li>
-              <li>
-                <Link href="/products" className="transition hover:text-white">
-                  Product portfolio
-                </Link>
-              </li>
-              <li>
-                <Link href="/pricing" className="transition hover:text-white">
-                  HealthOS pricing
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div className="space-y-4 text-sm">
-            <p className="font-heading text-xs font-semibold uppercase tracking-wider text-cyan-300">
-              Company
-            </p>
-            <ul className="space-y-2.5 text-slate-300">
-              <li>
-                <Link href="/about" className="transition hover:text-white">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#technology"
-                  className="transition hover:text-white"
-                >
-                  Technology
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact?topic=general" className="transition hover:text-white">
-                  Contact us
-                </Link>
-              </li>
-              <li>
-                <a href={HEALTHOS_LOGIN_URL} className="transition hover:text-white">
-                  Existing user sign-in
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div className="space-y-4 text-sm">
-            <p className="font-heading text-xs font-semibold uppercase tracking-wider text-cyan-300">
-              Trust &amp; legal
-            </p>
-            <ul className="space-y-2.5 text-slate-300">
-              <li>
-                <Link href="/security" className="transition hover:text-white">
-                  Security &amp; Trust
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="transition hover:text-white">
-                  Terms
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="transition hover:text-white">
-                  Privacy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/data-deletion"
-                  className="transition hover:text-white"
-                >
-                  Data deletion
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} SUMERO TECHNOLOGIES. All rights
-            reserved.
-          </p>
-          <a
-            href="mailto:hello@sumerotech.com"
-            className="transition hover:text-white"
-          >
-            hello@sumerotech.com
-          </a>
         </div>
       </div>
     </footer>

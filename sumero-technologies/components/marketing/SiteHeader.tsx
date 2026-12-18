@@ -1,9 +1,10 @@
 "use client";
 
+import { PAGE_PAIRS, HOME_PAGES, CONTACT_PAGES, CLINIC_PAGES } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useId, useState } from "react";
 import { GUIDE_HUBS, GUIDE_PATHS } from "@/lib/guide-paths";
 const companyNav = [
   { href: "/", label: "Home" },
@@ -23,7 +24,8 @@ const englishNav = [
 ] as const;
 
 function isActive(pathname: string, href: string) {
-  if (href === "/" || href === "/products") return pathname === href;
+  if (["/", "/ms", "/ms/produk", "/products"].includes(href))
+    return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -35,59 +37,75 @@ export function SiteHeader() {
     "/ms",
     "/about",
     "/contact",
+    "/login",
+    "/ms/log-masuk",
     "/ms/hubungi",
+    "/ms/tentang-kami",
+    "/ms/produk",
+    "/ms/produk/sumero-bizos",
+    "/terms",
+    "/privacy",
+    "/data-deletion",
+    "/ms/terma",
+    "/ms/privasi",
+    "/ms/pemadaman-data",
     "/products",
     "/products/sumero-bizos",
   ].includes(pathname);
-  const nav = company
-    ? pathname === "/ms" || pathname === "/ms/hubungi"
+  const items = company
+    ? malay
       ? [
           { href: "/ms", label: "Utama" },
-          { href: "/ms#products", label: "Produk" },
-          { href: "/ms/sistem-pengurusan-klinik", label: "HealthOS" },
-          { href: "/products/sumero-bizos", label: "BizOS (EN)" },
-          { href: "/ms#about", label: "Tentang kami" },
+          { href: "/ms/produk", label: "Produk" },
+          { href: PAGE_PAIRS.healthos.ms, label: "HealthOS" },
+          { href: PAGE_PAIRS.bizos.ms, label: "BizOS" },
+          { href: "/ms/tentang-kami", label: "Tentang kami" },
         ]
       : companyNav
     : malay
       ? [
-          { href: "/ms/sistem-pengurusan-klinik", label: "HealthOS" },
+          { href: PAGE_PAIRS.healthos.ms, label: "HealthOS" },
           {
             href: "/ms/sistem-pengurusan-klinik#workflow",
             label: "Aliran kerja",
           },
-          { href: "/ms/sistem-pengurusan-klinik#pricing", label: "Harga" },
+          { href: "/ms/harga", label: "Harga" },
           { href: "/ms/sistem-pengurusan-klinik#faq", label: "Soalan lazim" },
           { href: GUIDE_HUBS.ms, label: "Panduan" },
           { href: "/ms/hubungi", label: "Hubungi" },
         ]
       : englishNav;
-  const contactHref = company
-    ? malay
-      ? "/ms/hubungi?topic=general"
-      : "/contact?topic=general"
-    : malay
-      ? "/ms/hubungi"
-      : "/contact";
-  const guidePair = [GUIDE_HUBS, ...Object.values(GUIDE_PATHS)].find(
-    (pair) => pair.en === pathname || pair.ms === pathname,
-  );
-  const englishHref =
-    pathname === "/ms" || pathname === "/"
-      ? "/"
-      : guidePair
-        ? guidePair.en
-        : pathname === "/ms/hubungi" || pathname === "/contact"
-          ? "/contact"
-          : "/clinic-management-system-malaysia";
-  const malayHref =
-    pathname === "/ms" || pathname === "/"
-      ? "/ms"
-      : guidePair
-        ? guidePair.ms
-        : pathname === "/contact" || pathname === "/ms/hubungi"
+  const nav = company
+    ? [
+        ...items,
+        {
+          href: malay ? "/ms/log-masuk" : "/login",
+          label: malay ? "Log masuk" : "Sign in",
+        },
+      ]
+    : items;
+  const contactHref =
+    pathname === PAGE_PAIRS.bizos.en || pathname === PAGE_PAIRS.bizos.ms
+      ? malay
+        ? "/ms/hubungi?topic=bizos"
+        : "/contact?topic=bizos"
+      : company
+        ? malay
+          ? "/ms/hubungi?topic=general"
+          : "/contact?topic=general"
+        : malay
           ? "/ms/hubungi"
-          : "/ms/sistem-pengurusan-klinik";
+          : "/contact";
+  const pair =
+    [
+      { en: "/login", ms: "/ms/log-masuk" },
+      HOME_PAGES,
+      CONTACT_PAGES,
+      CLINIC_PAGES,
+      ...Object.values(PAGE_PAIRS),
+      GUIDE_HUBS,
+      ...Object.values(GUIDE_PATHS),
+    ].find((p) => p.en === pathname || p.ms === pathname) ?? HOME_PAGES;
   const [open, setOpen] = useState(false);
   const menuId = useId();
 
@@ -104,7 +122,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl supports-[backdrop-filter]:bg-white/80">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6 lg:px-8">
         <div className="flex min-w-0 shrink-0 items-center">
           <Link
             href={malay ? "/ms" : "/"}
@@ -121,35 +139,16 @@ export function SiteHeader() {
               sizes="(max-width: 359px) 148px, (max-width: 639px) 178px, 202px"
               width={2172}
               height={724}
-              className="h-auto w-[148px] min-[360px]:w-[178px] sm:w-[202px]"
+              className="h-auto w-[128px] min-[360px]:w-[158px] sm:w-[202px]"
               priority
             />
           </Link>
-          {(!company ||
-            ["/", "/ms", "/contact", "/ms/hubungi"].includes(pathname)) && (
-            <nav
-              aria-label={malay ? "Bahasa" : "Language"}
-              className="ml-2 flex items-center gap-2 border-l border-slate-200 pl-2 text-xs font-semibold [&_a]:flex [&_a]:min-h-11 [&_a]:min-w-6 [&_a]:items-center"
-            >
-              <Link
-                href={englishHref}
-                hrefLang="en-MY"
-                lang="en"
-                aria-label="English"
-                className={malay ? "text-slate-500" : "text-blue-700 underline"}
-              >
-                EN
-              </Link>
-              <Link
-                href={malayHref}
-                hrefLang="ms-MY"
-                lang="ms"
-                aria-label="Bahasa Malaysia"
-                className={malay ? "text-blue-700 underline" : "text-slate-500"}
-              >
-                BM
-              </Link>
-            </nav>
+          {pair === CONTACT_PAGES ? (
+            <Suspense fallback={<Languages pair={pair} malay={malay} />}>
+              <ContactLanguages malay={malay} />
+            </Suspense>
+          ) : (
+            <Languages pair={pair} malay={malay} />
           )}
         </div>
 
@@ -263,5 +262,54 @@ export function SiteHeader() {
         </nav>
       )}
     </header>
+  );
+}
+
+function ContactLanguages({ malay }: { malay: boolean }) {
+  const params = useSearchParams();
+  const topic = params.get("topic");
+  const plan = params.get("plan");
+  const suffix =
+    plan &&
+    ["Professional", "Multi-Branch", "Founding Clinic Programme"].includes(plan)
+      ? "?plan=" + encodeURIComponent(plan)
+      : topic && ["general", "bizos", "healthos"].includes(topic)
+        ? "?topic=" + topic
+        : "";
+  return <Languages malay={malay} pair={CONTACT_PAGES} suffix={suffix} />;
+}
+function Languages({
+  malay,
+  pair,
+  suffix = "",
+}: {
+  malay: boolean;
+  pair: { en: string; ms: string };
+  suffix?: string;
+}) {
+  return (
+    <nav
+      aria-label={malay ? "Bahasa" : "Language"}
+      className="ml-2 flex items-center gap-2 border-l border-slate-200 pl-2 text-xs font-semibold [&_a]:flex [&_a]:min-h-11 [&_a]:min-w-6 [&_a]:items-center"
+    >
+      <Link
+        href={pair.en + suffix}
+        hrefLang="en-MY"
+        lang="en"
+        aria-label="English"
+        className={malay ? "text-slate-500" : "text-blue-700 underline"}
+      >
+        EN
+      </Link>
+      <Link
+        href={pair.ms + suffix}
+        hrefLang="ms-MY"
+        lang="ms"
+        aria-label="Bahasa Malaysia"
+        className={malay ? "text-blue-700 underline" : "text-slate-500"}
+      >
+        BM
+      </Link>
+    </nav>
   );
 }

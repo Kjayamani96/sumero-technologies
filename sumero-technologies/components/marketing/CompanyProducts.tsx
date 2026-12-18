@@ -1,3 +1,4 @@
+import { BIZOS_TRIAL_URL } from "@/lib/workspace";
 import Link from "next/link";
 
 const products = [
@@ -72,14 +73,10 @@ export function CompanyProducts({ ms = false }: { ms?: boolean }) {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
               <Link
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0b1939] px-5 text-white hover:bg-blue-700"
-                href={
-                  ms && clinic
-                    ? "/ms/sistem-pengurusan-klinik"
-                    : `/products/${slug}`
-                }
+                href={ms ? "/ms/produk/" + slug : `/products/${slug}`}
               >
                 {ms ? "Terokai" : "Explore"} {name}
-                {ms && !clinic ? " (EN)" : ""} <span aria-hidden>→</span>
+                <span aria-hidden>→</span>
               </Link>
               {clinic ? (
                 <>
@@ -93,20 +90,33 @@ export function CompanyProducts({ ms = false }: { ms?: boolean }) {
                   <Link
                     className="hover:underline"
                     data-home-action="pricing"
-                    href={
-                      ms ? "/ms/sistem-pengurusan-klinik#pricing" : "/pricing"
-                    }
+                    href={ms ? "/ms/harga" : "/pricing"}
                   >
                     {ms ? "Harga" : "Pricing"}
                   </Link>
                 </>
               ) : (
-                <Link
-                  className="hover:underline"
-                  href={ms ? "/ms/hubungi?topic=bizos" : bizEnquiry}
-                >
-                  {ms ? "Tanya tentang BizOS" : "Enquire about BizOS"} →
-                </Link>
+                <>
+                  <a
+                    href={BIZOS_TRIAL_URL}
+                    data-bizos-trial="card"
+                    className="inline-flex min-h-11 items-center text-blue-800 underline underline-offset-4"
+                  >
+                    {ms ? "Cuba percuma 14 hari" : "Start a 14-day free trial"}{" "}
+                    →
+                  </a>
+                  <Link
+                    className="hover:underline"
+                    href={ms ? "/ms/hubungi?topic=bizos" : bizEnquiry}
+                  >
+                    {ms ? "Tanya tentang BizOS" : "Enquire about BizOS"} →
+                  </Link>
+                  <p className="w-full text-xs leading-5 font-normal text-slate-600">
+                    {ms
+                      ? "Percubaan untuk pemilik baharu. Gunakan data rekaan sahaja. Kad tidak diperlukan."
+                      : "Pilot for new owners. Use fictional data only. No card required."}
+                  </p>
+                </>
               )}
             </div>
           </article>

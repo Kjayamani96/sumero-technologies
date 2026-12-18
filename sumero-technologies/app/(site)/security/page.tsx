@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/seo";
+import { PAGE_PAIRS, pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Clinic Data Access & Security | SUMERO HealthOS",
   description:
     "Learn about HealthOS role-based access, audit history, masked shared-screen details, authorised archive and restore, and owner-only permanent patient deletion.",
-  path: "/security",
+  path: "/security", alternates: PAGE_PAIRS.security,
 });
 
 const pillars = [

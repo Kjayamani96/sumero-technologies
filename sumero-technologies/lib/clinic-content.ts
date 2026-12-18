@@ -108,7 +108,7 @@ export const clinicContent = {
     more: "Explore detailed product examples",
     securityLink: "Security and access",
     updated: "Product information reviewed: 4 November 2026",
-    note: "Demo examples use fictional data. Detailed product, pricing and security pages are in English.",
+    note: "Demo examples use fictional data.",
   },
   ms: {
     title: "Sistem Pengurusan Klinik Malaysia | SUMERO HealthOS",
@@ -172,7 +172,7 @@ export const clinicContent = {
       "Fungsi Professional di setiap cawangan. Langganan asas meliputi dua cawangan.",
     priceNote:
       `Setiap cawangan tambahan berharga ${formatRm(PRICING.multiBranch.extra.monthly)} sebulan atau ${formatRm(PRICING.multiBranch.extra.annual)} setahun. Harga tidak termasuk perkhidmatan pilihan dan SST jika berkenaan.`,
-    priceLink: "Bandingkan pelan dan terma penuh (English)",
+    priceLink: "Bandingkan pelan dan terma penuh",
     migrationTitle: "Rancang perpindahan sebelum menukar sistem",
     migration:
       "Bincangkan rekod dan katalog yang perlu dipindahkan, format sumber, latihan serta persediaan mula guna. Migrasi berstruktur bagi hamparan pesakit/katalog bermula daripada",
@@ -216,9 +216,9 @@ export const clinicContent = {
     cta: "Maklumkan bilangan cawangan, proses semasa dan keperluan utama anda. Kami akan menyediakan demo yang berkaitan serta membincangkan persediaan atau aturan percubaan.",
     home: "Utama",
     breadcrumb: "Klinik di Malaysia",
-    more: "Lihat contoh produk terperinci (English)",
-    securityLink: "Keselamatan dan akses (English)",
+    more: "Lihat contoh produk terperinci",
+    securityLink: "Keselamatan dan akses",
     updated: "Maklumat produk disemak: 4 November 2026",
-    note: "Contoh demo menggunakan data rekaan. Halaman produk terperinci, harga dan keselamatan tersedia dalam bahasa Inggeris.",
+    note: "Contoh demo menggunakan data rekaan.",
   },
 } as const;

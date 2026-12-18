@@ -1,3 +1,5 @@
+import { business } from "@/lib/company";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { Inter, Poppins } from "next/font/google";
 import { SITE_URL, jsonLd } from "@/lib/seo";
 import "@/app/globals.css";
@@ -49,7 +51,21 @@ export function SiteDocument({
                   alternateName: "SUMERO Technologies",
                   url: SITE_URL,
                   logo: `${SITE_URL}/brand/sumero-technologies-horizontal.png`,
-                  email: "hello@sumerotech.com",
+                  email: CONTACT_EMAIL,
+                  telephone: business.phone,
+                  identifier: {
+                    "@type": "PropertyValue",
+                    propertyID: "SSM",
+                    value: business.registration,
+                  },
+                  address: {
+                    "@type": "PostalAddress",
+                    streetAddress: business.street,
+                    addressLocality: business.city,
+                    addressRegion: business.state,
+                    postalCode: business.postcode,
+                    addressCountry: "MY",
+                  },
                   areaServed: { "@type": "Country", name: "Malaysia" },
                 },
                 {
@@ -66,7 +82,8 @@ export function SiteDocument({
           }}
         />
         {children}
-        <SiteMetrics /><WebsiteAnalytics/>
+        <SiteMetrics />
+        <WebsiteAnalytics />
       </body>
     </html>
   );

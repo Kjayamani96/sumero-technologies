@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { PAGE_PAIRS, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/data-deletion" },
+export const metadata = pageMetadata({
+  path: "/data-deletion", alternates: PAGE_PAIRS.datadeletion,
   title: "Data Deletion",
   description:
     "How to request deletion of Sumero Technologies website enquiry data or Sumero HealthOS clinic workspace data.",
-};
+});
 
 export default function DataDeletionPage() {
   return (

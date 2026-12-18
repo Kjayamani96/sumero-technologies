@@ -1,4 +1,4 @@
-import { pageMetadata } from "@/lib/seo";
+import { PAGE_PAIRS, pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { healthOSSchema } from "@/lib/healthos-schema";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   title: "HealthOS Features | Clinic Software Malaysia | SUMERO",
   description:
     "Explore HealthOS registration, Compact EMR, dispensing, receipts, follow-up worklists and Clinic Insights for Malaysian private clinics.",
-  path: "/products/sumero-healthos",
+  path: "/products/sumero-healthos", alternates: PAGE_PAIRS.healthos,
 });
 
 export default function SumeroHealthOSPage() {

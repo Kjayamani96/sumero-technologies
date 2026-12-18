@@ -8,6 +8,20 @@ export const CLINIC_PAGES = {
 } as const;
 export type SiteLocale = keyof typeof CLINIC_PAGES;
 export const CONTACT_PAGES = { en: "/contact", ms: "/ms/hubungi" } as const;
+export const PAGE_PAIRS = {
+  about: { en: "/about", ms: "/ms/tentang-kami" },
+  products: { en: "/products", ms: "/ms/produk" },
+  bizos: { en: "/products/sumero-bizos", ms: "/ms/produk/sumero-bizos" },
+  healthos: {
+    en: "/products/sumero-healthos",
+    ms: "/ms/produk/sumero-healthos",
+  },
+  pricing: { en: "/pricing", ms: "/ms/harga" },
+  terms: { en: "/terms", ms: "/ms/terma" },
+  privacy: { en: "/privacy", ms: "/ms/privasi" },
+  security: { en: "/security", ms: "/ms/keselamatan" },
+  datadeletion: { en: "/data-deletion", ms: "/ms/pemadaman-data" },
+} as const;
 export function languageAlternates(pages: Record<SiteLocale, string>) {
   return {
     "en-MY": `${SITE_URL}${pages.en}`,
@@ -32,6 +46,15 @@ export function pageMetadata({
     "/",
     "/ms",
     "/about",
+    "/ms/tentang-kami",
+    "/ms/produk",
+    "/ms/produk/sumero-bizos",
+    "/terms",
+    "/privacy",
+    "/data-deletion",
+    "/ms/terma",
+    "/ms/privasi",
+    "/ms/pemadaman-data",
     "/contact",
     "/ms/hubungi",
     "/products",

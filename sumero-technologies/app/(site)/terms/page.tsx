@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
+import { PAGE_PAIRS, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/terms" },
+export const metadata = pageMetadata({
+  path: "/terms", alternates: PAGE_PAIRS.terms,
   title: "Terms of Use",
   description:
-    "Terms of use for the Sumero Technologies public website and Sumero HealthOS enquiries.",
-};
+    "Terms of use for the Sumero Technologies public website and HealthOS and BizOS enquiries.",
+});
 
 export default function TermsPage() {
   return (
@@ -31,7 +31,7 @@ export default function TermsPage() {
             <p className="mt-3">
               This website is operated by Sumero Technologies
               (&quot;Sumero&quot;, &quot;we&quot;, &quot;us&quot;). Sumero
-              HealthOS is our clinic operations software product. These terms
+              HealthOS and Sumero BizOS are our software products. These terms
               apply to use of this public website and related enquiry forms.
             </p>
           </section>
@@ -42,7 +42,7 @@ export default function TermsPage() {
             </h2>
             <p className="mt-3">
               Content on this website is provided for general information about
-              Sumero HealthOS and Sumero Technologies. Product descriptions,
+              Sumero HealthOS, Sumero BizOS and Sumero Technologies. Product descriptions,
               pricing and feature lists may change. A signed commercial
               agreement governs any paid subscription or implementation
               engagement.
@@ -61,7 +61,7 @@ export default function TermsPage() {
               <a href="mailto:contact@sumerotech.com" className="text-blue-700 underline">
                 contact@sumerotech.com
               </a>{" "}
-              with your clinic name and invoice reference, if available.
+              with your clinic or business name and invoice reference, if available.
               Leave out card details, passwords and patient information.
             </p>
           </section>
@@ -84,7 +84,7 @@ export default function TermsPage() {
             <p className="mt-3">
               Submitting a contact or demo form does not create a contract for
               software services. We may contact you using the details you
-              provide to discuss HealthOS. Submitting a form does not subscribe
+              provide to discuss your enquiry. Submitting a form does not subscribe
               you to marketing messages beyond that operational contact.
             </p>
           </section>

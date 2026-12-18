@@ -1,11 +1,12 @@
+import { BusinessContact } from "@/components/marketing/BusinessContact";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
-import { pageMetadata } from "@/lib/seo";
+import { PAGE_PAIRS, pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "About Sumero Technologies | Malaysian Software Company",
   description:
     "Learn why Sumero Technologies builds HealthOS for private clinics and BizOS for small businesses in Malaysia.",
-  path: "/about",
+  path: "/about", alternates: PAGE_PAIRS.about,
 });
 export default function About() {
   return (
@@ -64,6 +65,7 @@ export default function About() {
             Contact Sumero Technologies →
           </Link>
         </section>
+        <BusinessContact/>
       </div>
     </MarketingShell>
   );

@@ -265,8 +265,8 @@ function EnquiryFields({
             "I agree that SUMERO Technologies may contact me about this enquiry. See our",
             "Saya bersetuju bahawa SUMERO Technologies boleh menghubungi saya mengenai pertanyaan ini. Lihat",
           )}{" "}
-          <Link href="/privacy" className="text-blue-700 underline">
-            {t("Privacy Policy", "Dasar Privasi (English)")}
+          <Link href={locale==="ms"?"/ms/privasi":"/privacy"} className="text-blue-700 underline">
+            {t("Privacy Policy", "Dasar Privasi")}
           </Link>
           .
         </span>

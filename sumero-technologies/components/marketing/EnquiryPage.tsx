@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import { BusinessContact } from "./BusinessContact";
 import { ContactForm } from "./ContactForm";
 import { MarketingShell } from "./MarketingShell";
 export function EnquiryPage({ ms = false }: { ms?: boolean }) {
@@ -16,15 +16,10 @@ export function EnquiryPage({ ms = false }: { ms?: boolean }) {
             </h1>
             <p className="mt-5 leading-7 text-slate-600">
               {ms
-                ? "Pilih jenis pertanyaan untuk menempah demo HealthOS, bertanya tentang BizOS atau menghubungi pasukan kami."
-                : "Choose a topic to book a HealthOS demo, ask about BizOS availability or send a general enquiry."}
+                ? "Pilih jenis pertanyaan untuk menempah demo HealthOS, bertanya tentang percubaan BizOS selama 14 hari atau menghubungi pasukan kami."
+                : "Choose a topic to book a HealthOS demo, ask about the 14-day BizOS trial or send a general enquiry."}
             </p>
-            <a
-              className="mt-5 inline-block font-semibold text-blue-700 hover:underline"
-              href={"mailto:" + CONTACT_EMAIL}
-            >
-              {CONTACT_EMAIL}
-            </a>
+            <BusinessContact ms={ms} />
             <div className="mt-8 hidden space-y-4 border-t border-slate-200 pt-6 text-sm text-slate-600 lg:block">
               <Link
                 className="block hover:underline"
@@ -41,10 +36,10 @@ export function EnquiryPage({ ms = false }: { ms?: boolean }) {
               </Link>
               <Link
                 className="block hover:underline"
-                href="/products/sumero-bizos"
+                href={ms ? "/ms/produk/sumero-bizos" : "/products/sumero-bizos"}
               >
                 {ms
-                  ? "Pengurusan perniagaan dengan BizOS (EN)"
+                  ? "Pengurusan perniagaan dengan BizOS"
                   : "Business management with BizOS"}{" "}
                 →
               </Link>

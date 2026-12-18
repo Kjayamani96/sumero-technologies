@@ -1,5 +1,5 @@
 import { HEALTHOS_LOGIN_URL } from "@/lib/workspace";
-import { jsonLd, pageMetadata } from "@/lib/seo";
+import { jsonLd, PAGE_PAIRS, pageMetadata } from "@/lib/seo";
 import { healthOSSchema } from "@/lib/healthos-schema";
 import { GUIDE_PATHS } from "@/lib/guide-paths";
 import type { Metadata } from "next";
@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Clinic Software Pricing Malaysia | SUMERO HealthOS",
   description:
     `HealthOS Professional costs ${formatRm(PRICING.professional.monthly)}/month for one branch. Multi-Branch costs ${formatRm(PRICING.multiBranch.monthly)}/month for two. Compare annual and Founding rates.`,
-  path: "/pricing",
+  path: "/pricing", alternates: PAGE_PAIRS.pricing,
 });
 
 const addOns = [

@@ -1,3 +1,4 @@
+import {CONTACT_EMAIL} from "@/lib/contact";
 import Link from "next/link";
 import { GUIDE_PATHS } from "@/lib/guide-paths";
 import { HOME_PAGES,pageMetadata } from "@/lib/seo";
@@ -89,9 +90,9 @@ export default function HomePage() {
             </p>
             <a
               className="inline-block font-semibold text-blue-700 hover:underline"
-              href="mailto:hello@sumerotech.com"
+              href={"mailto:"+CONTACT_EMAIL}
             >
-              hello@sumerotech.com ↗
+              {CONTACT_EMAIL} ↗
             </a>
           </div>
         </div>

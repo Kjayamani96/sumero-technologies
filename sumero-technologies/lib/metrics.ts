@@ -3,6 +3,7 @@ export const events = [
   "home_view",
   "product_view",
   "bizos_view",
+  "bizos_trial_clicked",
   "pricing_view",
   "contact_view",
   "contact_ms_view",

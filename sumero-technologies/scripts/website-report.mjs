@@ -17,6 +17,7 @@ const rows = [
   ["Founding rate clicks", "founding_clinic_clicked"],
   ["Annual selected", "annual_selected"],
   ["Monthly selected", "monthly_selected"],
+  ["BizOS trial clicks", "bizos_trial_clicked"],
   ["HealthOS · English", "enquiry_submitted"],
   ["HealthOS · Malay", "enquiry_ms_submitted"],
   ["BizOS enquiries", "bizos_enquiry"],
@@ -24,8 +25,8 @@ const rows = [
 ].map(([label, event]) => [label, events.filter((x) => x === event).length]);
 const groups = [
   ["Selected page views", rows.slice(0, 7)],
-  ["Plan and demo actions", rows.slice(7, 14)],
-  ["Successful enquiries", rows.slice(14)],
+  ["Plan and demo actions", rows.slice(7, 15)],
+  ["Successful enquiries", rows.slice(15)],
 ];
 const time = new Date().toLocaleString("en-MY", {
   timeZone: "Asia/Kuala_Lumpur",

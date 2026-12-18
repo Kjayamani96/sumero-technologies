@@ -19,19 +19,19 @@ const pairs = [
     "/ms/panduan/aliran-kerja-klinik-healthos",
   ],
 ];
-const paths = [
-  "/",
-  "/ms", "/about",
-  "/products",
-  "/products/sumero-healthos",
-  "/products/sumero-bizos",
-  "/pricing",
-  "/security",
-  "/privacy",
-  "/terms",
-  "/data-deletion",
-  ...pairs.flat(),
+const companyPairs = [
+  ["/about", "/ms/tentang-kami"],
+  ["/products", "/ms/produk"],
+  ["/products/sumero-bizos", "/ms/produk/sumero-bizos"],
+  ["/products/sumero-healthos", "/ms/produk/sumero-healthos"],
+  ["/pricing", "/ms/harga"],
+  ["/terms", "/ms/terma"],
+  ["/privacy", "/ms/privasi"],
+  ["/security", "/ms/keselamatan"],
+  ["/data-deletion", "/ms/pemadaman-data"],
 ];
+const allPairs = [...pairs, ...companyPairs, ["/", "/ms"]];
+const paths = allPairs.flat();
 const pages = new Map();
 const titles = new Set();
 for (const path of paths) {
@@ -42,7 +42,7 @@ for (const path of paths) {
   const html = await response.text();
   pages.set(path, html);
   assert.doesNotMatch(html, /\bEssential\b/, `${path}: retired plan`);
-  if (path !== "/products/sumero-bizos") {
+  if (!path.endsWith("/sumero-bizos")) {
     assert.doesNotMatch(html, /RM199\b/, `${path}: retired HealthOS rate`);
   }
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
@@ -68,9 +68,15 @@ for (const path of paths) {
   ))
     JSON.parse(match[1]);
 }
-for (const [en, ms] of [...pairs,["/","/ms"]])
+for (const [en, ms] of allPairs)
   for (const path of [en, ms]) {
     const html = pages.get(path);
+    assert.ok(
+      html.includes('href="' + (path === en ? ms : en) + '"'),
+      path + " language switch",
+    );
+    assert.ok(html.includes("003833195-H"), path + " registration");
+    assert.doesNotMatch(html, /hello@sumerotech\.com/i);
     for (const [language, target] of [
       ["en-MY", en],
       ["ms-MY", ms],
@@ -78,7 +84,7 @@ for (const [en, ms] of [...pairs,["/","/ms"]])
     ])
       assert.ok(
         new RegExp(
-          `<link[^>]*hrefLang="${language}"[^>]*href="${site}${target==="/"?"":target}"`,
+          `<link[^>]*hrefLang="${language}"[^>]*href="${site}${target === "/" ? "" : target}"`,
         ).test(html),
         `${path}: ${language} reciprocal alternate`,
       );
@@ -115,13 +121,20 @@ for (const pair of pairs.slice(3)) {
     );
   }
 }
-const pricing = pages.get("/pricing").replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<[^>]*>/g, "");
+const pricing = pages
+  .get("/pricing")
+  .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+  .replace(/<[^>]*>/g, "");
 for (const text of [
-  "Professional · one branch", "RM129/month or RM1,290/year",
-  "Multi-Branch · two branches", "RM259/month or RM2,590/year",
-  "Founding rates for eligible clinics", "Three branches cost RM428 per month",
+  "Professional · one branch",
+  "RM129/month or RM1,290/year",
+  "Multi-Branch · two branches",
+  "RM259/month or RM2,590/year",
+  "Founding rates for eligible clinics",
+  "Three branches cost RM428 per month",
   "Each extra branch costs RM129/month or RM1,290/year",
-]) assert.ok(pricing.includes(text), `Missing pricing detail: ${text}`);
+])
+  assert.ok(pricing.includes(text), `Missing pricing detail: ${text}`);
 for (const path of pairs[3]) {
   const html = pages.get(path);
   for (const price of ["RM1,788", "RM1,490", "RM3,588", "RM2,990"])
@@ -171,7 +184,10 @@ for (const path of pairs[0]) {
   assert.equal(software["@id"], `${site}/products/sumero-healthos#software`);
   assert.deepEqual(
     software.offers.map((x) => [x.name, x.price]),
-    [["Professional", 149], ["Multi-Branch", 299]],
+    [
+      ["Professional", 149],
+      ["Multi-Branch", 299],
+    ],
   );
   assert.ok(
     software.offers.every(
@@ -203,16 +219,49 @@ assert.ok(
 );
 assert.equal(
   (sitemap.match(/hreflang="ms-MY"/g) || []).length,
-  (pairs.length+1) * 2,
+  paths.length,
   "Sitemap includes every language pair",
 );
-const login = await (
-  await fetch(origin + "/login", { headers: { "User-Agent": "Googlebot" } })
-).text();
-assert.ok(login.includes("noindex"));
-assert.doesNotMatch(login, /<input[^>]+type="password"/);
-for (const html of [login, pages.get("/pricing"), pages.get("/ms/hubungi")]) {
-  assert.ok(html.includes('href="https://app.sumerotech.com/login"'));
+for (const loginPath of ["/login", "/ms/log-masuk"]) {
+  assert.ok(!sitemap.includes(loginPath));
+  const login = await (
+    await fetch(origin + loginPath, { headers: { "User-Agent": "Googlebot" } })
+  ).text();
+  assert.ok(login.includes("noindex"));
+  assert.doesNotMatch(login, /<input[^>]+type="password"/);
+  for (const html of [login, pages.get("/pricing"), pages.get("/ms/hubungi")]) {
+    assert.ok(html.includes('href="https://app.sumerotech.com/login"'));
+  }
+  assert.ok(
+    login
+      .split("<main")[1]
+      .includes('href="https://bizos.sumerotech.com/cloud"'),
+  );
+}
+for (const path of [
+  "/",
+  "/ms",
+  "/products",
+  "/ms/produk",
+  ...companyPairs[2],
+]) {
+  const html = pages.get(path);
+  assert.ok(
+    html.includes("data-bizos-trial") &&
+      html.includes('href="https://bizos.sumerotech.com/plans#pricing"'),
+    path,
+  );
+  if (path.endsWith("/sumero-bizos")) {
+    const questions = [...html.matchAll(/<summary[^>]*>(.*?)<\/summary>/g)].map(
+      (m) => m[1],
+    );
+    assert.equal(questions.length, 5);
+    assert.ok(html.includes('"@type":"FAQPage"'));
+    for (const q of questions)
+      assert.ok(html.includes('"name":' + JSON.stringify(q)), q);
+    for (const price of ["RM49", "RM99", "RM199", "RM490", "RM990", "RM1,990"])
+      assert.ok(html.includes(price), price);
+  }
 }
 assert.ok(pages.get("/terms").includes('id="billing"'));
 assert.ok(pages.get("/pricing").includes('href="/terms#billing"'));
@@ -225,16 +274,33 @@ for (const path of ["/", "/products"]) {
 }
 for (const action of ["demo", "pricing"])
   assert.ok(pages.get("/").includes(`data-home-action="${action}"`));
-const bizos = pages.get("/products/sumero-bizos").split("<main")[1].split("</main>")[0];
+const bizos = pages
+  .get("/products/sumero-bizos")
+  .split("<main")[1]
+  .split("</main>")[0];
 for (const [name, month, year] of [
   ["Starter", "RM49", "RM490"],
   ["Business", "RM99", "RM990"],
   ["Pro", "RM199", "RM1,990"],
 ]) {
-  const card = bizos.split("<article").find((part) => part.includes(`>${name}</h3>`))?.split("</article>")[0];
-  assert.ok(card?.includes(`>${month}</strong>`) && card.includes(`${year} / year`), name);
+  const card = bizos
+    .split("<article")
+    .find((part) => part.includes(`>${name}</h3>`))
+    ?.split("</article>")[0];
+  assert.ok(
+    card?.includes(`>${month}</strong>`) && card.includes(`${year} / year`),
+    name,
+  );
 }
-for (const text of ["proposed prices", "14-day free trial", "fictional records only", "No card required", "No automatic charges", 'href="https://bizos.sumerotech.com/plans#pricing"', 'href="/contact?topic=bizos"'])
+for (const text of [
+  "proposed prices",
+  "14-day free trial",
+  "fictional records only",
+  "No card required",
+  "No automatic charges",
+  'href="https://bizos.sumerotech.com/plans#pricing"',
+  'href="/contact?topic=bizos"',
+])
   assert.ok(bizos.includes(text), text);
 
 const profiles = [
@@ -242,8 +308,12 @@ const profiles = [
   "https://www.linkedin.com/company/sumero-technologies/",
 ];
 for (const path of ["/", "/ms"]) {
-  for (const url of profiles) assert.ok(pages.get(path).includes(`href="${url}"`), path);
-  assert.ok(pages.get(path).includes(`"sameAs":${JSON.stringify(profiles)}`), path);
+  for (const url of profiles)
+    assert.ok(pages.get(path).includes(`href="${url}"`), path);
+  assert.ok(
+    pages.get(path).includes(`"sameAs":${JSON.stringify(profiles)}`),
+    path,
+  );
 }
 const robots = await (await fetch(origin + "/robots.txt")).text();
 assert.ok(robots.includes("User-Agent: OAI-SearchBot"));
