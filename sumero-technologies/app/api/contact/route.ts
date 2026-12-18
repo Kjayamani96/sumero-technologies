@@ -42,24 +42,30 @@ export async function POST(req: Request) {
       },
       { status: 503 },
     );
+  const clinic = payload.topic === "healthos";
+  const subject = clinic
+    ? "HealthOS demo / trial enquiry"
+    : payload.topic === "bizos"
+      ? "BizOS enquiry"
+      : "Sumero Technologies general enquiry";
   const rows = [
     ["Contact", payload.name],
-    ["Clinic", payload.clinicName],
+    [clinic ? "Clinic" : "Organisation", payload.clinicName],
     ["Email", payload.email],
     ["Phone", payload.phone],
-    ["Branches", payload.branches],
+    ...(clinic ? [["Branches", payload.branches]] : []),
     ["Main requirement", payload.requirement],
-    ["Plan interest", payload.plan],
+    ...(clinic ? [["Plan interest", payload.plan]] : []),
     ["Enquiry contact consent", "Confirmed"],
   ];
   try {
     const { data, error: sendError } = await new Resend(key).emails.send({
       from,
       to: CONTACT_EMAIL,
-      subject: "HealthOS demo / trial enquiry",
+      subject,
       ...(payload.email ? { replyTo: payload.email } : {}),
       text: rows.map(([k, v]) => `${k}: ${v || "—"}`).join("\n"),
-      html: `<h2>HealthOS demo / trial enquiry</h2><table>${rows.map(([k, v]) => `<tr><th align="left">${esc(k)}</th><td style="white-space:pre-wrap">${esc(v || "—")}</td></tr>`).join("")}</table>`,
+      html: `<h2>${subject}</h2><table>${rows.map(([k, v]) => `<tr><th align="left">${esc(k)}</th><td style="white-space:pre-wrap">${esc(v || "—")}</td></tr>`).join("")}</table>`,
     });
     if (sendError || !data?.id)
       return Response.json(

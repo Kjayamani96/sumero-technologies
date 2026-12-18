@@ -28,12 +28,12 @@
     return compiled.exports;
   }
   const shared = compile("lib/contact.ts", {});
-  let mode = "success",
+  let subject; let mode = "success",
     sends = 0;
   class Resend {
     emails = {
       send: async (data) => {
-        sends++;
+        sends++; subject=data.subject;
         assert.equal(data.to, "contact@sumerotech.com");
         if (mode === "throw") throw new Error("private failure");
         return mode === "error"
@@ -128,6 +128,16 @@
     count++;
   }
   assert.equal(shared.validateContact({ ...valid, primaryInterest: "Legacy" }).payload.requirement, valid.requirement);
+  for(const topic of ["bizos","general"]){
+    const details={...valid,topic,branches:"",clinicName:topic==="general"?"":"Test Company"};
+    assert.equal((await configured(request(details))).status,200);
+    assert.equal(subject,topic==="bizos"?"BizOS enquiry":"Sumero Technologies general enquiry");
+    assert.equal(shared.validateContact(details).payload.plan,"");
+    count++;
+  }
+  for(const bad of [{...valid,topic:"other"},{...valid,topic:"bizos",clinicName:""},{...valid,topic:"general",consent:false}]){
+    assert.equal((await configured(request(bad))).status,400);count++;
+  }
   for (mode of ["error", "throw"]) {
     const res = await configured(request(valid));
     assert.equal(res.status, 502);

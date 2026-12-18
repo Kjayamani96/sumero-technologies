@@ -21,6 +21,7 @@ const pairs = [
 ];
 const paths = [
   "/",
+  "/ms", "/about",
   "/products",
   "/products/sumero-healthos",
   "/products/sumero-bizos",
@@ -47,7 +48,7 @@ for (const path of paths) {
   titles.add(title);
   assert.ok(
     html.includes(
-      `<html lang="${path.startsWith("/ms/") ? "ms-MY" : "en-MY"}"`,
+      `<html lang="${path==="/ms" || path.startsWith("/ms/") ? "ms-MY" : "en-MY"}"`,
     ),
     `${path}: document language`,
   );
@@ -65,7 +66,7 @@ for (const path of paths) {
   ))
     JSON.parse(match[1]);
 }
-for (const [en, ms] of pairs)
+for (const [en, ms] of [...pairs,["/","/ms"]])
   for (const path of [en, ms]) {
     const html = pages.get(path);
     for (const [language, target] of [
@@ -75,7 +76,7 @@ for (const [en, ms] of pairs)
     ])
       assert.ok(
         new RegExp(
-          `<link[^>]*hrefLang="${language}"[^>]*href="${site}${target}"`,
+          `<link[^>]*hrefLang="${language}"[^>]*href="${site}${target==="/"?"":target}"`,
         ).test(html),
         `${path}: ${language} reciprocal alternate`,
       );
@@ -200,7 +201,7 @@ assert.ok(
 );
 assert.equal(
   (sitemap.match(/hreflang="ms-MY"/g) || []).length,
-  pairs.length * 2,
+  (pairs.length+1) * 2,
   "Sitemap includes every language pair",
 );
 const login = await (

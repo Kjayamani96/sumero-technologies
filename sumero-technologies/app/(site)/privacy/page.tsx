@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
   title: "Privacy Policy",
   description:
-    "How Sumero Technologies handles personal data collected through the public website and HealthOS enquiries.",
+    "How Sumero Technologies handles personal data collected through the public website and company, HealthOS and BizOS enquiries.",
 };
 
 export default function PrivacyPage() {
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
             <p className="mt-3">
               This policy describes how Sumero Technologies (&quot;Sumero&quot;)
               handles personal data collected through the public website at
-              sumerotech.com and related enquiry forms for Sumero HealthOS. It
+              sumerotech.com and related enquiry forms for the company, HealthOS and BizOS. It
               does not replace customer agreements that govern clinic patient
               data processed inside a live HealthOS workspace.
             </p>
@@ -41,10 +41,10 @@ export default function PrivacyPage() {
             </h2>
             <p className="mt-3">
               When you submit a contact or demo form, we may collect your name,
-              clinic or organisation name, work email, phone number, number of
+              enquiry topic, clinic or organisation name, work email, phone number, number of
               branches, main requirement, any selected plan interest, and
               consent to be contacted about your enquiry. An email address or
-              phone number is needed; you may choose which to provide.
+              phone number is needed. You may choose which to provide.
             </p>
             <p className="mt-3">
               Our hosting and email providers may process technical logs such as
@@ -68,7 +68,7 @@ export default function PrivacyPage() {
               We use enquiry data to respond to your request, prepare demos,
               discuss plan fit and onboarding, and keep records of commercial
               conversations. Submitting a form authorises Sumero to contact you
-              about HealthOS. It does not automatically subscribe you to
+              about your selected topic. It does not automatically subscribe you to
               unrelated marketing campaigns.
             </p>
           </section>

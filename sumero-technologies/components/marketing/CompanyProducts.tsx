@@ -15,10 +15,9 @@ const products = [
   },
 ];
 
-export const bizEnquiry =
-  "mailto:hello@sumerotech.com?subject=Sumero%20BizOS%20enquiry";
+export const bizEnquiry = "/contact?topic=bizos";
 
-export function CompanyProducts() {
+export function CompanyProducts({ ms = false }: { ms?: boolean }) {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       {products.map(({ name, category, slug, body }) => {
@@ -52,7 +51,11 @@ export function CompanyProducts() {
               </div>
               <div>
                 <p className="text-xs font-semibold tracking-wide">
-                  {category}
+                  {ms
+                    ? clinic
+                      ? "Pengurusan klinik"
+                      : "Pengurusan perniagaan"
+                    : category}
                 </p>
                 <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
                   {name}
@@ -60,36 +63,50 @@ export function CompanyProducts() {
               </div>
             </div>
             <p className="my-6 max-w-md flex-1 leading-7 text-slate-600">
-              {body}
+              {ms
+                ? clinic
+                  ? "Urus lawatan pesakit daripada pendaftaran dan konsultasi hingga pendispensan ubat, pembayaran dan susulan."
+                  : "Simpan rekod pelanggan, sediakan sebut harga, keluarkan invois dan semak bayaran tertunggak."
+                : body}
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
               <Link
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0b1939] px-5 text-white hover:bg-blue-700"
-                href={`/products/${slug}`}
+                href={
+                  ms && clinic
+                    ? "/ms/sistem-pengurusan-klinik"
+                    : `/products/${slug}`
+                }
               >
-                Explore {name} <span aria-hidden>→</span>
+                {ms ? "Terokai" : "Explore"} {name}
+                {ms && !clinic ? " (EN)" : ""} <span aria-hidden>→</span>
               </Link>
               {clinic ? (
                 <>
                   <Link
                     className="hover:underline"
                     data-home-action="demo"
-                    href="/contact"
+                    href={ms ? "/ms/hubungi" : "/contact"}
                   >
-                    Book a demo
+                    {ms ? "Tempah demo" : "Book a demo"}
                   </Link>
                   <Link
                     className="hover:underline"
                     data-home-action="pricing"
-                    href="/pricing"
+                    href={
+                      ms ? "/ms/sistem-pengurusan-klinik#pricing" : "/pricing"
+                    }
                   >
-                    Pricing
+                    {ms ? "Harga" : "Pricing"}
                   </Link>
                 </>
               ) : (
-                <a className="hover:underline" href={bizEnquiry}>
-                  Enquire about BizOS ↗
-                </a>
+                <Link
+                  className="hover:underline"
+                  href={ms ? "/ms/hubungi?topic=bizos" : bizEnquiry}
+                >
+                  {ms ? "Tanya tentang BizOS" : "Enquire about BizOS"} →
+                </Link>
               )}
             </div>
           </article>

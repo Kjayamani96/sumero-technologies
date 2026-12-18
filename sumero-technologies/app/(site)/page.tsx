@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { GUIDE_PATHS } from "@/lib/guide-paths";
-import { pageMetadata } from "@/lib/seo";
+import { HOME_PAGES,pageMetadata } from "@/lib/seo";
 import { CompanyProducts } from "@/components/marketing/CompanyProducts";
 import { CompanyMark } from "@/components/marketing/CompanyMark";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   title: "Sumero Technologies | Software for Clinics and Businesses",
   description:
     "Sumero Technologies builds software in Malaysia. Explore HealthOS for private clinics and BizOS for customer records, quotations, invoices and payments.",
-  path: "/",
+  path: "/",alternates:HOME_PAGES,
 });
 
 export default function HomePage() {
@@ -38,7 +38,7 @@ export default function HomePage() {
                 Our products ↓
               </a>
               <a
-                href="#about"
+                href="/about"
                 className="rounded-full border border-white/40 px-5 py-3.5 hover:bg-white/10"
               >
                 About us

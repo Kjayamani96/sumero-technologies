@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { GUIDE_HUBS, GUIDE_PATHS } from "@/lib/guide-paths";
 import {
   SITE_URL,
+  HOME_PAGES,
   CLINIC_PAGES,
   CONTACT_PAGES,
   languageAlternates,
@@ -9,7 +10,7 @@ import {
 // Only indexable pages. Do not claim fresh content dates on every build.
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
-    "",
+    "/about",
     "/products",
     "/products/sumero-healthos",
     "/products/sumero-bizos",
@@ -20,13 +21,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/data-deletion",
   ];
   const localized = [
+    HOME_PAGES,
     CLINIC_PAGES,
     CONTACT_PAGES,
     GUIDE_HUBS,
     ...Object.values(GUIDE_PATHS),
   ].flatMap((pair) =>
     Object.values(pair).map((path) => ({
-      url: `${SITE_URL}${path}`,
+      url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
       alternates: { languages: languageAlternates(pair) },
     })),
   );

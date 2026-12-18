@@ -10,7 +10,7 @@ const companyNav = [
   { href: "/products", label: "Products" },
   { href: "/products/sumero-healthos", label: "HealthOS" },
   { href: "/products/sumero-bizos", label: "BizOS" },
-  { href: "/#about", label: "About us" },
+  { href: "/about", label: "About us" },
 ];
 const englishNav = [
   { href: "/", label: "Home" },
@@ -18,7 +18,7 @@ const englishNav = [
   { href: "/pricing", label: "Pricing" },
   { href: "/products", label: "Products" },
   { href: GUIDE_HUBS.en, label: "Guides" },
-  { href: "/#about", label: "About Us" },
+  { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
@@ -29,12 +29,26 @@ function isActive(pathname: string, href: string) {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const malay = pathname.startsWith("/ms/");
-  const company = ["/", "/products", "/products/sumero-bizos"].includes(
-    pathname,
-  );
+  const malay = pathname === "/ms" || pathname.startsWith("/ms/");
+  const company = [
+    "/",
+    "/ms",
+    "/about",
+    "/contact",
+    "/ms/hubungi",
+    "/products",
+    "/products/sumero-bizos",
+  ].includes(pathname);
   const nav = company
-    ? companyNav
+    ? pathname === "/ms" || pathname === "/ms/hubungi"
+      ? [
+          { href: "/ms", label: "Utama" },
+          { href: "/ms#products", label: "Produk" },
+          { href: "/ms/sistem-pengurusan-klinik", label: "HealthOS" },
+          { href: "/products/sumero-bizos", label: "BizOS (EN)" },
+          { href: "/ms#about", label: "Tentang kami" },
+        ]
+      : companyNav
     : malay
       ? [
           { href: "/ms/sistem-pengurusan-klinik", label: "HealthOS" },
@@ -49,23 +63,31 @@ export function SiteHeader() {
         ]
       : englishNav;
   const contactHref = company
-    ? "mailto:hello@sumerotech.com"
+    ? malay
+      ? "/ms/hubungi?topic=general"
+      : "/contact?topic=general"
     : malay
       ? "/ms/hubungi"
       : "/contact";
   const guidePair = [GUIDE_HUBS, ...Object.values(GUIDE_PATHS)].find(
     (pair) => pair.en === pathname || pair.ms === pathname,
   );
-  const englishHref = guidePair
-    ? guidePair.en
-    : pathname === "/ms/hubungi" || pathname === "/contact"
-      ? "/contact"
-      : "/clinic-management-system-malaysia";
-  const malayHref = guidePair
-    ? guidePair.ms
-    : pathname === "/contact" || pathname === "/ms/hubungi"
-      ? "/ms/hubungi"
-      : "/ms/sistem-pengurusan-klinik";
+  const englishHref =
+    pathname === "/ms" || pathname === "/"
+      ? "/"
+      : guidePair
+        ? guidePair.en
+        : pathname === "/ms/hubungi" || pathname === "/contact"
+          ? "/contact"
+          : "/clinic-management-system-malaysia";
+  const malayHref =
+    pathname === "/ms" || pathname === "/"
+      ? "/ms"
+      : guidePair
+        ? guidePair.ms
+        : pathname === "/contact" || pathname === "/ms/hubungi"
+          ? "/ms/hubungi"
+          : "/ms/sistem-pengurusan-klinik";
   const [open, setOpen] = useState(false);
   const menuId = useId();
 
@@ -85,7 +107,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex min-w-0 shrink-0 items-center">
           <Link
-            href="/"
+            href={malay ? "/ms" : "/"}
             className="flex shrink-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008bff]/40"
             aria-label={
               malay
@@ -103,7 +125,8 @@ export function SiteHeader() {
               priority
             />
           </Link>
-          {!company && (
+          {(!company ||
+            ["/", "/ms", "/contact", "/ms/hubungi"].includes(pathname)) && (
             <nav
               aria-label={malay ? "Bahasa" : "Language"}
               className="ml-2 flex items-center gap-2 border-l border-slate-200 pl-2 text-xs font-semibold [&_a]:flex [&_a]:min-h-11 [&_a]:min-w-6 [&_a]:items-center"
@@ -155,7 +178,13 @@ export function SiteHeader() {
             href={contactHref}
             className="ml-2 inline-flex min-h-11 items-center rounded-full bg-[#1d4ed8] px-5 py-2 text-[13px] font-semibold text-white shadow-sm shadow-blue-700/15 transition hover:bg-[#123fb8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008bff]/40"
           >
-            {company ? "Contact us" : malay ? "Tempah demo" : "Book a demo"}
+            {company
+              ? malay
+                ? "Hubungi kami"
+                : "Contact us"
+              : malay
+                ? "Tempah demo"
+                : "Book a demo"}
           </Link>
         </nav>
 
@@ -221,7 +250,13 @@ export function SiteHeader() {
                 onClick={closeMenu}
                 className="flex min-h-11 items-center justify-center rounded-full bg-[#1d4ed8] px-4 font-heading text-sm font-semibold text-white transition hover:bg-[#123fb8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008bff]/40"
               >
-                {company ? "Contact us" : malay ? "Tempah demo" : "Book a demo"}
+                {company
+                  ? malay
+                    ? "Hubungi kami"
+                    : "Contact us"
+                  : malay
+                    ? "Tempah demo"
+                    : "Book a demo"}
               </Link>
             </li>
           </ul>

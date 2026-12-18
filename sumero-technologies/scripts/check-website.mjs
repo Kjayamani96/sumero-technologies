@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 const origin = process.env.PREVIEW_URL || "http://localhost:3000";
 const pages = [
   "/",
+  "/ms", "/about",
   "/products",
   "/products/sumero-healthos",
   "/products/sumero-bizos",

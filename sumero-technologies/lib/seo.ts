@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://sumerotech.com";
+export const HOME_PAGES = { en: "/", ms: "/ms" } as const;
 export const CLINIC_PAGES = {
   en: "/clinic-management-system-malaysia",
   ms: "/ms/sistem-pengurusan-klinik",
@@ -27,12 +28,22 @@ export function pageMetadata({
   locale?: SiteLocale;
   alternates?: Record<SiteLocale, string>;
 }): Metadata {
-  const company = ["/", "/products", "/products/sumero-bizos"].includes(path);
+  const company = [
+    "/",
+    "/ms",
+    "/about",
+    "/contact",
+    "/ms/hubungi",
+    "/products",
+    "/products/sumero-bizos",
+  ].includes(path);
   const image = {
     url: company ? "/social/company.png" : "/social/healthos.png",
     width: 1200,
     height: 630,
-    alt: company ? "Sumero Technologies · HealthOS and BizOS" : "SUMERO HealthOS — Clinic management software for Malaysia",
+    alt: company
+      ? "Sumero Technologies · HealthOS and BizOS"
+      : "SUMERO HealthOS — Clinic management software for Malaysia",
   };
   return {
     title: { absolute: title },

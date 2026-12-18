@@ -2,6 +2,7 @@ export const CONTACT_EMAIL = "contact@sumerotech.com";
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const PHONE_PATTERN = /^\+?[\d\s().-]{7,25}$/;
 export type ContactPayload = {
+  topic: string;
   name: string;
   clinicName: string;
   email: string;
@@ -22,34 +23,42 @@ export function validateContact(body: unknown): {
     typeof input[key] === "string" ? input[key].trim() : "";
   // Older open tabs submit primaryInterest instead of requirement.
   // Normalise that schema without relaxing contact or consent validation.
-  const requirement = read("requirement") || (
-    read("primaryInterest")
+  const requirement =
+    read("requirement") ||
+    (read("primaryInterest")
       ? [
           read("primaryInterest"),
           read("currentSystem") && `Current system: ${read("currentSystem")}`,
-          read("preferredContact") && `Preferred contact: ${read("preferredContact")}`,
-        ].filter(Boolean).join("\n")
-      : ""
-  );
+          read("preferredContact") &&
+            `Preferred contact: ${read("preferredContact")}`,
+        ]
+          .filter(Boolean)
+          .join("\n")
+      : "");
+  const topic = input.topic === undefined ? "healthos" : read("topic");
+  if (!["general", "bizos", "healthos"].includes(topic))
+    return { error: "Invalid enquiry topic." };
+  const clinic = topic === "healthos";
   const payload = {
+    topic,
     name: read("name"),
     clinicName: read("clinicName") || read("company"),
     email: read("email"),
     phone: read("phone"),
-    branches: read("branches"),
+    branches: clinic ? read("branches") : "",
     requirement,
     consent: input.consent === true,
-    plan: read("plan"),
+    plan: clinic ? read("plan") : "",
   };
   if (
     !payload.name ||
-    !payload.clinicName ||
+    (topic !== "general" && !payload.clinicName) ||
     !payload.requirement ||
     !payload.consent
   )
     return {
       error:
-        "Enter your name, clinic and main requirement, and confirm enquiry contact consent.",
+        "Enter your name, the required organisation details and your message, then confirm consent.",
     };
   if (!payload.email && !payload.phone)
     return {
@@ -57,10 +66,15 @@ export function validateContact(body: unknown): {
     };
   if (
     (payload.email && !EMAIL_PATTERN.test(payload.email)) ||
-    (payload.phone && (!PHONE_PATTERN.test(payload.phone) || payload.phone.replace(/\D/g, "").length < 7))
+    (payload.phone &&
+      (!PHONE_PATTERN.test(payload.phone) ||
+        payload.phone.replace(/\D/g, "").length < 7))
   )
     return { error: "Please check your email address or phone number." };
-  if (!/^\d{1,4}$/.test(payload.branches) || Number(payload.branches) < 1)
+  if (
+    clinic &&
+    (!/^\d{1,4}$/.test(payload.branches) || Number(payload.branches) < 1)
+  )
     return { error: "Enter a branch count between 1 and 9999." };
   if (
     payload.name.length > 120 ||

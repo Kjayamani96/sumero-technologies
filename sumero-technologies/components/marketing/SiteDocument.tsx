@@ -1,6 +1,7 @@
 import { Inter, Poppins } from "next/font/google";
 import { SITE_URL, jsonLd } from "@/lib/seo";
 import "@/app/globals.css";
+import { WebsiteAnalytics } from "./WebsiteAnalytics";
 import { SiteMetrics } from "./SiteMetrics";
 
 const inter = Inter({
@@ -61,7 +62,7 @@ export function SiteDocument({
           }}
         />
         {children}
-        <SiteMetrics />
+        <SiteMetrics /><WebsiteAnalytics/>
       </body>
     </html>
   );

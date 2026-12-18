@@ -18,9 +18,7 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
             Nama perniagaan sah: SUMERO TECHNOLOGIES
           </p>
           <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300">
-            HealthOS oleh SUMERO Technologies membantu klinik swasta
-            menghubungkan pendaftaran, konsultasi, pendispensan, pembayaran dan
-            susulan.
+            Sumero Technologies membangunkan HealthOS untuk klinik swasta dan BizOS untuk perniagaan kecil di Malaysia.
           </p>
           <nav
             aria-label="Pautan pengaki"
@@ -29,7 +27,7 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
             <Link href="/ms/sistem-pengurusan-klinik">
               Sistem pengurusan klinik
             </Link>
-            <Link href="/ms/hubungi">Tempah demo</Link>
+            <Link href="/ms">Sumero Technologies</Link><Link href="/products/sumero-bizos">BizOS (EN)</Link><Link href="/ms/hubungi?topic=general">Hubungi kami</Link><Link href="/ms/hubungi">Tempah demo</Link>
             <a href={HEALTHOS_LOGIN_URL}>Log masuk pengguna sedia ada</a>
             <Link href="/ms/panduan">Panduan klinik</Link>
             <Link href="/pricing" hrefLang="en-MY">
@@ -133,7 +131,7 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
             </p>
             <ul className="space-y-2.5 text-slate-300">
               <li>
-                <Link href="/#about" className="transition hover:text-white">
+                <Link href="/about" className="transition hover:text-white">
                   About Us
                 </Link>
               </li>
@@ -146,8 +144,8 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="transition hover:text-white">
-                  HealthOS enquiries
+                <Link href="/contact?topic=general" className="transition hover:text-white">
+                  Contact us
                 </Link>
               </li>
               <li>
