@@ -210,6 +210,10 @@ assert.doesNotMatch(login, /<input[^>]+type="password"/);
 for (const html of [login, pages.get("/pricing"), pages.get("/ms/hubungi")]) {
   assert.ok(html.includes('href="https://app.sumerotech.com/login"'));
 }
+assert.ok(pages.get("/terms").includes('id="billing"'));
+assert.ok(pages.get("/pricing").includes('href="/terms#billing"'));
+for (const action of ["demo", "pricing"])
+  assert.ok(pages.get("/").includes(`data-home-action="${action}"`));
 const robots = await (await fetch(origin + "/robots.txt")).text();
 assert.ok(robots.includes("User-Agent: OAI-SearchBot"));
 assert.ok(robots.includes("Disallow: /api/"));

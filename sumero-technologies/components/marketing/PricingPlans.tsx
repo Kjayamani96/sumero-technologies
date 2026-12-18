@@ -9,12 +9,7 @@ import {
   type BillingPeriod,
 } from "@/lib/pricing";
 
-function track(event: string, detail?: Record<string, string>) {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(
-    new CustomEvent("sumero_analytics", { detail: { event, ...detail } }),
-  );
-}
+import { track } from "@/lib/metrics";
 
 export function PricingPlans() {
   const [billing, setBilling] = useState<BillingPeriod>("monthly");
@@ -34,7 +29,7 @@ export function PricingPlans() {
             type="button"
             onClick={() => {
               setBilling("monthly");
-              track("billing_toggle_changed", { billing: "monthly" });
+              track("monthly_selected");
             }}
             className={`min-h-11 rounded-full px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 ${
               billing === "monthly"
@@ -49,7 +44,7 @@ export function PricingPlans() {
             type="button"
             onClick={() => {
               setBilling("annual");
-              track("billing_toggle_changed", { billing: "annual" });
+              track("annual_selected");
             }}
             className={`min-h-11 rounded-full px-5 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/40 ${
               billing === "annual"
@@ -190,8 +185,10 @@ export function PricingPlans() {
           <div>
             <dt className="font-semibold text-zinc-900">Subscription terms</dt>
             <dd className="text-zinc-600">
-              Review payment, renewal, cancellation and refund terms in your
-              agreement. Ask about current trial availability.
+              Review your agreement before subscribing. See our{" "}
+              <Link href="/terms#billing" className="text-blue-700 underline">
+                billing, cancellation and refund guidance
+              </Link>{" "}for help with an existing subscription.
             </dd>
           </div>
         </dl>

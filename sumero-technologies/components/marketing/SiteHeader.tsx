@@ -80,6 +80,7 @@ export function SiteHeader() {
             <Image
               src="/brand/sumero-technologies-horizontal.png"
               alt="SUMERO Technologies"
+              sizes="(max-width: 359px) 148px, (max-width: 639px) 178px, 202px"
               width={2172}
               height={724}
               className="h-auto w-[148px] min-[360px]:w-[178px] sm:w-[202px]"
@@ -88,7 +89,7 @@ export function SiteHeader() {
           </Link>
           <nav
             aria-label={malay ? "Bahasa" : "Language"}
-            className="ml-3 flex gap-2 border-l border-slate-200 pl-3 text-xs font-semibold"
+            className="ml-2 flex items-center gap-2 border-l border-slate-200 pl-2 text-xs font-semibold [&_a]:flex [&_a]:min-h-11 [&_a]:min-w-6 [&_a]:items-center"
           >
             <Link
               href={englishHref}

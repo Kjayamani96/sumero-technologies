@@ -20,7 +20,7 @@ export default function TermsPage() {
           Terms of Use
         </h1>
         <p className="mt-3 text-sm text-zinc-500">
-          Last updated: 7 August 2026
+          Last updated 18 December 2026
         </p>
 
         <div className="prose-legal mt-10 space-y-8 text-sm leading-relaxed text-zinc-600">
@@ -46,6 +46,23 @@ export default function TermsPage() {
               pricing and feature lists may change. A signed commercial
               agreement governs any paid subscription or implementation
               engagement.
+            </p>
+            <h3 id="billing" className="mt-5 font-semibold text-zinc-900">
+              Subscriptions, cancellations and refund requests
+            </h3>
+            <p className="mt-3">
+              Requesting a demo or asking about a trial does not start a paid
+              subscription. This website does not collect payment details.
+              Review your subscription agreement for the billing period,
+              renewal date, cancellation terms and refund eligibility.
+            </p>
+            <p className="mt-3">
+              To ask about a charge, cancellation or refund, email{" "}
+              <a href="mailto:contact@sumerotech.com" className="text-blue-700 underline">
+                contact@sumerotech.com
+              </a>{" "}
+              with your clinic name and invoice reference, if available.
+              Leave out card details, passwords and patient information.
             </p>
           </section>
 

@@ -1,6 +1,7 @@
 import { Inter, Poppins } from "next/font/google";
 import { SITE_URL, jsonLd } from "@/lib/seo";
 import "@/app/globals.css";
+import { SiteMetrics } from "./SiteMetrics";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -12,6 +13,7 @@ const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  preload: false,
   display: "swap",
 });
 
@@ -59,6 +61,7 @@ export function SiteDocument({
           }}
         />
         {children}
+        <SiteMetrics />
       </body>
     </html>
   );

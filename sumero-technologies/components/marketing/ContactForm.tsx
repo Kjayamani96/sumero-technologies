@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { track } from "@/lib/metrics";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CONTACT_EMAIL, validateContact } from "@/lib/contact";
@@ -65,6 +66,7 @@ export function ContactForm({ locale = "en" }: { locale?: "en" | "ms" }) {
             );
           setSuccess(true);
           form.reset();
+          track(ms ? "enquiry_ms_submitted" : "enquiry_submitted");
         } catch (caught) {
           setError(
             caught instanceof Error && caught.name !== "TimeoutError"

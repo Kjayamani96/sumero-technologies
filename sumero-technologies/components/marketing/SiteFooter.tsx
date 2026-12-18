@@ -10,7 +10,7 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
           <Image
             src="/brand/sumero-technologies-white.png"
             alt="SUMERO Technologies"
-            width={2172}
+            sizes="210px" width={2172}
             height={724}
             className="h-auto w-52"
           />
@@ -64,7 +64,7 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
             <Image
               src="/brand/sumero-technologies-white.png"
               alt="SUMERO Technologies"
-              width={2172}
+              sizes="210px" width={2172}
               height={724}
               className="h-auto w-[210px]"
             />

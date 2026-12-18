@@ -76,6 +76,8 @@
     { ...valid, email: "" },
     { ...valid, email: "bad" },
     { ...valid, phone: "bad" },
+    { ...valid, email: "", phone: "-------" },
+    { ...valid, email: "", phone: "+(1) ... 2" },
     { ...valid, branches: "0" },
     { ...valid, branches: "1.5" },
     { ...valid, consent: false },

@@ -57,7 +57,7 @@ export function validateContact(body: unknown): {
     };
   if (
     (payload.email && !EMAIL_PATTERN.test(payload.email)) ||
-    (payload.phone && !PHONE_PATTERN.test(payload.phone))
+    (payload.phone && (!PHONE_PATTERN.test(payload.phone) || payload.phone.replace(/\D/g, "").length < 7))
   )
     return { error: "Please check your email address or phone number." };
   if (!/^\d{1,4}$/.test(payload.branches) || Number(payload.branches) < 1)

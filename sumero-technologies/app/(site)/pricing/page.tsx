@@ -8,7 +8,6 @@ import {
   FoundingClinicCta,
   PricingPlans,
 } from "@/components/marketing/PricingPlans";
-import { PricingViewTracker } from "@/components/marketing/PricingViewTracker";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { PRICING, formatRm, publicPlans } from "@/lib/pricing";
 
@@ -45,7 +44,6 @@ const addOns = [
 export default function PricingPage() {
   return (
     <MarketingShell>
-      <PricingViewTracker />
       <script
         id="healthos-pricing-jsonld"
         type="application/ld+json"

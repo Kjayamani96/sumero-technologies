@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-3 text-sm text-zinc-500">
-          Last updated: 4 November 2026
+          Last updated 18 December 2026
         </p>
 
         <div className="mt-10 space-y-8 text-sm leading-relaxed text-zinc-600">
@@ -50,6 +50,13 @@ export default function PrivacyPage() {
               Our hosting and email providers may process technical logs such as
               IP address, browser type and request timestamps needed to operate
               the site securely.
+            </p>
+            <p className="mt-3">
+              We count visits to selected pages, plan selections, demo clicks
+              and successful enquiries in our hosting logs to improve the site.
+              These events use fixed labels and exclude form answers, account
+              identifiers and URL parameters. We use no analytics cookies.
+              You can opt out using Do Not Track or Global Privacy Control in your browser.
             </p>
           </section>
 

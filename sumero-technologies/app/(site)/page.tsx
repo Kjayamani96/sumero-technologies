@@ -1,3 +1,4 @@
+import { GUIDE_PATHS } from "@/lib/guide-paths";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -49,27 +50,33 @@ export default function HomePage() {
               SUMERO Technologies
             </p>
             <h1 className="mt-5 text-4xl font-semibold leading-[1.12] tracking-[-0.035em] text-[#0b1026] sm:text-5xl sm:leading-[1.08] lg:text-[3.5rem]">
-              A simpler clinic day, from registration to follow-up.
+              Clinic software for Malaysian private practices.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              SUMERO HealthOS is web-based clinic software for Malaysian private
-              clinics. Connect registration, consultation, dispensing, billing
-              and follow-up, with layouts your team can choose.
+              With SUMERO HealthOS, your front desk can register a patient,
+              your doctor can record the consultation, and your team can
+              dispense medicines and issue a receipt in one shared workspace.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/products/sumero-healthos"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#1d4ed8] px-7 font-heading text-sm font-semibold text-white shadow-lg shadow-blue-700/15 transition hover:-translate-y-0.5 hover:bg-[#123fb8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008bff]/40"
-              >
-                Explore HealthOS
-              </Link>
-              <Link
                 href="/contact"
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 bg-white px-7 font-heading text-sm font-semibold text-[#0b1026] transition hover:border-[#008bff] hover:text-[#1d4ed8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008bff]/30"
+                data-home-action="demo"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#1d4ed8] px-7 font-heading text-sm font-semibold text-white shadow-lg shadow-blue-700/15 transition hover:-translate-y-0.5 hover:bg-[#123fb8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008bff]/40"
               >
                 Book a demo
               </Link>
+              <Link
+                data-home-action="pricing"
+                href="/pricing"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 bg-white px-7 font-heading text-sm font-semibold text-[#0b1026] transition hover:border-[#008bff] hover:text-[#1d4ed8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008bff]/30"
+              >
+                Compare plans
+              </Link>
             </div>
+            <p className="mt-4 text-sm text-slate-600">
+              Professional starts at {formatRm(PRICING.professional.monthly)}/month for one branch.
+              No onboarding fee.
+            </p>
           </div>
 
           <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
@@ -89,6 +96,7 @@ export default function HomePage() {
                   alt="SUMERO HealthOS"
                   width={2172}
                   height={724}
+                  sizes="280px"
                   className="mt-6 h-auto w-full max-w-[280px]"
                   priority
                 />
@@ -180,7 +188,16 @@ export default function HomePage() {
           >
             Sistem pengurusan klinik
           </Link>
+          <Link href="/ms/hubungi" lang="ms" hrefLang="ms-MY" className="secondary-cta">
+            Tempah demo
+          </Link>
         </div>
+        <nav aria-label="Clinic buying guides" className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-blue-700 underline underline-offset-4">
+          <Link href={GUIDE_PATHS.costs.en}>Compare first-year costs</Link>
+          <Link href={GUIDE_PATHS.walkthrough.en}>Follow a patient visit</Link>
+          <Link href="/guides">All clinic guides</Link>
+          <Link href="/products">Explore our products</Link>
+        </nav>
       </section>
       <section
         id="about"
@@ -262,6 +279,7 @@ export default function HomePage() {
                 alt="SUMERO HealthOS"
                 width={2172}
                 height={724}
+                sizes="310px"
                 className="mt-6 h-auto w-full max-w-[310px]"
               />
               <h2 className="mt-8 text-3xl font-semibold tracking-[-0.025em] text-[#0b1026] sm:text-4xl">
