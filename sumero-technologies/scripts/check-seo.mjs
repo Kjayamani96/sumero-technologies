@@ -47,9 +47,8 @@ for (const path of paths) {
   assert.ok(!titles.has(title), `${path}: duplicate title`);
   titles.add(title);
   assert.ok(
-    html.includes(
-      `<html lang="${path==="/ms" || path.startsWith("/ms/") ? "ms-MY" : "en-MY"}"`,
-    ),
+    html.match(/<html\b[^>]*\slang="([^"]+)"/i)?.[1] ===
+      (path === "/ms" || path.startsWith("/ms/") ? "ms-MY" : "en-MY"),
     `${path}: document language`,
   );
   assert.ok(
