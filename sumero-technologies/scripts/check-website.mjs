@@ -5,6 +5,7 @@ const pages = [
   "/",
   "/products",
   "/products/sumero-healthos",
+  "/products/sumero-bizos",
   "/pricing",
   "/contact",
   "/security",

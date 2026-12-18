@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/products",
     "/products/sumero-healthos",
+    "/products/sumero-bizos",
     "/pricing",
     "/security",
     "/terms",

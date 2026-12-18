@@ -51,7 +51,7 @@ export function SiteDocument({
                   "@type": "WebSite",
                   "@id": `${SITE_URL}/#website`,
                   name: "SUMERO Technologies",
-                  alternateName: "SUMERO HealthOS",
+                  alternateName: "Sumero",
                   url: SITE_URL,
                   publisher: { "@id": `${SITE_URL}/#organization` },
                   inLanguage: ["en-MY", "ms-MY"],

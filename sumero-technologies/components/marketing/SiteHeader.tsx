@@ -5,38 +5,54 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { GUIDE_HUBS, GUIDE_PATHS } from "@/lib/guide-paths";
+const companyNav = [
+  { href: "/", label: "Home" },
+  { href: "/products", label: "Products" },
+  { href: "/products/sumero-healthos", label: "HealthOS" },
+  { href: "/products/sumero-bizos", label: "BizOS" },
+  { href: "/#about", label: "About us" },
+];
 const englishNav = [
   { href: "/", label: "Home" },
   { href: "/products/sumero-healthos", label: "HealthOS" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/clinic-management-system-malaysia", label: "For clinics" },
+  { href: "/products", label: "Products" },
   { href: GUIDE_HUBS.en, label: "Guides" },
   { href: "/#about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
+  if (href === "/" || href === "/products") return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function SiteHeader() {
   const pathname = usePathname();
   const malay = pathname.startsWith("/ms/");
-  const nav = malay
-    ? [
-        { href: "/ms/sistem-pengurusan-klinik", label: "HealthOS" },
-        {
-          href: "/ms/sistem-pengurusan-klinik#workflow",
-          label: "Aliran kerja",
-        },
-        { href: "/ms/sistem-pengurusan-klinik#pricing", label: "Harga" },
-        { href: "/ms/sistem-pengurusan-klinik#faq", label: "Soalan lazim" },
-        { href: GUIDE_HUBS.ms, label: "Panduan" },
-        { href: "/ms/hubungi", label: "Hubungi" },
-      ]
-    : englishNav;
-  const contactHref = malay ? "/ms/hubungi" : "/contact";
+  const company = ["/", "/products", "/products/sumero-bizos"].includes(
+    pathname,
+  );
+  const nav = company
+    ? companyNav
+    : malay
+      ? [
+          { href: "/ms/sistem-pengurusan-klinik", label: "HealthOS" },
+          {
+            href: "/ms/sistem-pengurusan-klinik#workflow",
+            label: "Aliran kerja",
+          },
+          { href: "/ms/sistem-pengurusan-klinik#pricing", label: "Harga" },
+          { href: "/ms/sistem-pengurusan-klinik#faq", label: "Soalan lazim" },
+          { href: GUIDE_HUBS.ms, label: "Panduan" },
+          { href: "/ms/hubungi", label: "Hubungi" },
+        ]
+      : englishNav;
+  const contactHref = company
+    ? "mailto:hello@sumerotech.com"
+    : malay
+      ? "/ms/hubungi"
+      : "/contact";
   const guidePair = [GUIDE_HUBS, ...Object.values(GUIDE_PATHS)].find(
     (pair) => pair.en === pathname || pair.ms === pathname,
   );
@@ -87,29 +103,31 @@ export function SiteHeader() {
               priority
             />
           </Link>
-          <nav
-            aria-label={malay ? "Bahasa" : "Language"}
-            className="ml-2 flex items-center gap-2 border-l border-slate-200 pl-2 text-xs font-semibold [&_a]:flex [&_a]:min-h-11 [&_a]:min-w-6 [&_a]:items-center"
-          >
-            <Link
-              href={englishHref}
-              hrefLang="en-MY"
-              lang="en"
-              aria-label="English"
-              className={malay ? "text-slate-500" : "text-blue-700 underline"}
+          {!company && (
+            <nav
+              aria-label={malay ? "Bahasa" : "Language"}
+              className="ml-2 flex items-center gap-2 border-l border-slate-200 pl-2 text-xs font-semibold [&_a]:flex [&_a]:min-h-11 [&_a]:min-w-6 [&_a]:items-center"
             >
-              EN
-            </Link>
-            <Link
-              href={malayHref}
-              hrefLang="ms-MY"
-              lang="ms"
-              aria-label="Bahasa Malaysia"
-              className={malay ? "text-blue-700 underline" : "text-slate-500"}
-            >
-              BM
-            </Link>
-          </nav>
+              <Link
+                href={englishHref}
+                hrefLang="en-MY"
+                lang="en"
+                aria-label="English"
+                className={malay ? "text-slate-500" : "text-blue-700 underline"}
+              >
+                EN
+              </Link>
+              <Link
+                href={malayHref}
+                hrefLang="ms-MY"
+                lang="ms"
+                aria-label="Bahasa Malaysia"
+                className={malay ? "text-blue-700 underline" : "text-slate-500"}
+              >
+                BM
+              </Link>
+            </nav>
+          )}
         </div>
 
         <nav
@@ -137,7 +155,7 @@ export function SiteHeader() {
             href={contactHref}
             className="ml-2 inline-flex min-h-11 items-center rounded-full bg-[#1d4ed8] px-5 py-2 text-[13px] font-semibold text-white shadow-sm shadow-blue-700/15 transition hover:bg-[#123fb8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008bff]/40"
           >
-            {malay ? "Tempah demo" : "Book a demo"}
+            {company ? "Contact us" : malay ? "Tempah demo" : "Book a demo"}
           </Link>
         </nav>
 
@@ -203,7 +221,7 @@ export function SiteHeader() {
                 onClick={closeMenu}
                 className="flex min-h-11 items-center justify-center rounded-full bg-[#1d4ed8] px-4 font-heading text-sm font-semibold text-white transition hover:bg-[#123fb8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008bff]/40"
               >
-                {malay ? "Tempah demo" : "Book a demo"}
+                {company ? "Contact us" : malay ? "Tempah demo" : "Book a demo"}
               </Link>
             </li>
           </ul>

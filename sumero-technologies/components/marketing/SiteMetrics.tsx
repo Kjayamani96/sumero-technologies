@@ -8,6 +8,7 @@ export function SiteMetrics() {
   const path = usePathname();
   useEffect(() => {
     switch (path) {
+      case "/products/sumero-bizos": return track("bizos_view");
       case "/pricing": return track("pricing_view");
       case "/contact": return track("contact_view");
       case "/ms/hubungi": return track("contact_ms_view");

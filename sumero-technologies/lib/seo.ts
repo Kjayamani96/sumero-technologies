@@ -27,11 +27,12 @@ export function pageMetadata({
   locale?: SiteLocale;
   alternates?: Record<SiteLocale, string>;
 }): Metadata {
+  const company = ["/", "/products", "/products/sumero-bizos"].includes(path);
   const image = {
-    url: "/social/healthos.png",
+    url: company ? "/social/company.png" : "/social/healthos.png",
     width: 1200,
     height: 630,
-    alt: "SUMERO HealthOS — Clinic management software for Malaysia",
+    alt: company ? "Sumero Technologies · HealthOS and BizOS" : "SUMERO HealthOS — Clinic management software for Malaysia",
   };
   return {
     title: { absolute: title },

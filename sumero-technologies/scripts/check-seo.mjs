@@ -23,6 +23,7 @@ const paths = [
   "/",
   "/products",
   "/products/sumero-healthos",
+  "/products/sumero-bizos",
   "/pricing",
   "/security",
   "/privacy",
@@ -212,6 +213,13 @@ for (const html of [login, pages.get("/pricing"), pages.get("/ms/hubungi")]) {
 }
 assert.ok(pages.get("/terms").includes('id="billing"'));
 assert.ok(pages.get("/pricing").includes('href="/terms#billing"'));
+for (const path of ["/", "/products"]) {
+  const main = pages.get(path).split("<main")[1].split("</main>")[0];
+  for (const product of ["healthos", "bizos"])
+    assert.ok(main.includes('href="/products/sumero-' + product + '"'), path);
+  assert.ok(pages.get(path).includes("/social/company.png"));
+  assert.doesNotMatch(main, /Register Patient|DEMO CLINIC/);
+}
 for (const action of ["demo", "pricing"])
   assert.ok(pages.get("/").includes(`data-home-action="${action}"`));
 const robots = await (await fetch(origin + "/robots.txt")).text();

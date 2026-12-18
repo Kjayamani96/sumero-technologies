@@ -1,6 +1,6 @@
 // Only fixed labels cross the wire. Never pass form data, URLs or IDs.
 export const events = [
-  "home_view", "product_view", "pricing_view", "contact_view", "contact_ms_view",
+  "home_view", "product_view", "bizos_view", "pricing_view", "contact_view", "contact_ms_view",
   "annual_selected", "monthly_selected", "professional_demo_clicked",
   "multi_branch_demo_clicked", "founding_clinic_clicked", "home_demo_clicked",
   "home_pricing_clicked", "enquiry_submitted", "enquiry_ms_submitted",

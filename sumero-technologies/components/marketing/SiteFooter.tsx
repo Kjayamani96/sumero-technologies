@@ -95,6 +95,9 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
                 </Link>
               </li>
               <li>
+                <Link href="/products/sumero-bizos" className="transition hover:text-white">BizOS</Link>
+              </li>
+              <li>
                 <Link
                   href="/clinic-management-system-malaysia"
                   className="transition hover:text-white"
@@ -144,7 +147,7 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
               </li>
               <li>
                 <Link href="/contact" className="transition hover:text-white">
-                  Contact
+                  HealthOS enquiries
                 </Link>
               </li>
               <li>
