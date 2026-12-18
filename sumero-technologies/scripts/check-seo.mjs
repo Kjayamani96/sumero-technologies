@@ -222,10 +222,14 @@ for (const path of ["/", "/products"]) {
 }
 for (const action of ["demo", "pricing"])
   assert.ok(pages.get("/").includes(`data-home-action="${action}"`));
+const profiles = [
+  "https://www.instagram.com/sumerotech/",
+  "https://www.linkedin.com/company/sumero-technologies/",
+];
 for (const path of ["/", "/ms"]) {
-  assert.ok(pages.get(path).includes('href="https://www.instagram.com/sumerotech/"'), path);
+  for (const url of profiles) assert.ok(pages.get(path).includes(`href="${url}"`), path);
+  assert.ok(pages.get(path).includes(`"sameAs":${JSON.stringify(profiles)}`), path);
 }
-assert.ok(pages.get("/").includes('"sameAs":["https://www.instagram.com/sumerotech/"]'));
 const robots = await (await fetch(origin + "/robots.txt")).text();
 assert.ok(robots.includes("User-Agent: OAI-SearchBot"));
 assert.ok(robots.includes("Disallow: /api/"));
