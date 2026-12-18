@@ -52,8 +52,10 @@ export default function PrivacyPage() {
               the site securely.
             </p>
             <p className="mt-3">
-              We count visits to selected pages, plan selections, demo clicks
-              and successful enquiries in our hosting logs to improve the site.
+              We use Vercel Web Analytics to measure page views, estimated visitor counts,
+              referral sources and device types. We remove query strings and fragments
+              from tracked page URLs. We count plan selections, demo clicks
+              and successful enquiries in analytics and hosting logs to improve the site.
               These events use fixed labels and exclude form answers, account
               identifiers and URL parameters. We use no analytics cookies.
               You can opt out using Do Not Track or Global Privacy Control in your browser.

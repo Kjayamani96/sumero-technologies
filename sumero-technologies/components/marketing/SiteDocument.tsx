@@ -41,6 +41,7 @@ export function SiteDocument({
                   "@type": "Organization",
                   "@id": `${SITE_URL}/#organization`,
                   name: "SUMERO TECHNOLOGIES",
+                  sameAs: ["https://www.instagram.com/sumerotech/"],
                   legalName: "SUMERO TECHNOLOGIES",
                   alternateName: "SUMERO Technologies",
                   url: SITE_URL,

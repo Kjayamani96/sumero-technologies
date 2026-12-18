@@ -46,6 +46,7 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
           >
             hello@sumerotech.com
           </a>
+          <a href="https://www.instagram.com/sumerotech/" className="mt-3 block w-fit text-sm text-cyan-200 hover:underline">Instagram · @sumerotech</a>
           <p className="mt-7 text-xs text-slate-400">
             © {new Date().getFullYear()} SUMERO TECHNOLOGIES. Hak cipta
             terpelihara.
@@ -73,6 +74,7 @@ export function SiteFooter({ locale = "en" }: { locale?: "en" | "ms" }) {
               We design and build practical technology products that simplify
               complex operations and connect the way teams work.
             </p>
+            <a href="https://www.instagram.com/sumerotech/" className="block w-fit text-sm text-cyan-200 hover:underline">Instagram · @sumerotech</a>
           </div>
           <div className="space-y-4 text-sm">
             <p className="font-heading text-xs font-semibold uppercase tracking-wider text-cyan-300">
